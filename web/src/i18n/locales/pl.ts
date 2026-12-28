@@ -63,6 +63,17 @@ const pl = {
         verifyBtn: 'Sprawdź'
       }
     },
+    desktop: {
+      readOnly: 'Tylko podgląd',
+      readOnlyTip:
+        'To konto nie może wysyłać danych z klawiatury ani myszy do maszyny docelowej, dlatego konsola tylko wyświetla ekran.'
+    },
+    noConsole: {
+      title: 'To konto nie ma dostępu do konsoli',
+      description:
+        'Przyznano mu inne możliwości. Otwórz jedną ze stron, z których może korzystać, albo poproś administratora o dostęp do konsoli.',
+      nothing: 'To konto nie ma jeszcze żadnych uprawnień. Poproś administratora o ich przyznanie.'
+    },
     screen: {
       scale: 'Skala',
       title: 'Ekran',
@@ -220,6 +231,11 @@ const pl = {
       }
     },
     storage: {
+      cards: {
+        mount: 'Montowanie dysku',
+        share: 'Udostępnianie plików'
+      },
+      close: 'Zamknij',
       title: 'Obrazy i udostępnianie plików',
       empty:
         'Nie ma jeszcze obrazów. Prześlij plik ISO lub IMG albo skopiuj go na dysk ze zdalnego komputera.',
@@ -272,7 +288,9 @@ const pl = {
       enableDisk: {
         title: 'Włączyć dysk wirtualny?',
         desc: 'Do zamontowania nośnika potrzebny jest dysk wirtualny, który jest teraz wyłączony. Włączyć go? Klawiatura i mysz zdalnego komputera rozłączą się na chwilę.',
-        menuHint: 'Dysk wirtualny jest wyłączony. Włącz go w Ustawienia - Urządzenie.'
+        menuHint: 'Dysk wirtualny jest wyłączony. Włącz go w Ustawienia - Urządzenie.',
+        askDevice:
+          'Dysk wirtualny jest wyłączony. Najpierw musi go włączyć konto z uprawnieniem do urządzenia.'
       },
       add: {
         title: 'Dodaj nośnik',
@@ -289,7 +307,8 @@ const pl = {
         downloading: 'Pobieranie {{name}}',
         done: '{{name}} jest gotowy',
         checksumFailed: 'Obraz nie zgadza się z sumą kontrolną SHA-256.',
-        blocked: 'Zdalny komputer używa dysku',
+        blocked:
+          'Zdalny komputer używa dysku. Bezpiecznie wysuń wirtualny dysk USB na zdalnym komputerze, a następnie wyłącz przełącznik Dysk wirtualny w Ustawienia > Urządzenie.',
         copyHint:
           'Obraz możesz też skopiować do partycji danych przez SCP albo ze zdalnego komputera.'
       },
@@ -311,7 +330,8 @@ const pl = {
           size: 'Rozmiar',
           type: 'Typ',
           asc: 'Rosnąco',
-          desc: 'Malejąco'
+          desc: 'Malejąco',
+          modified: 'Zmodyfikowano'
         },
         upload: 'Prześlij plik na nośnik',
         deleteFolderTitle: 'Usuń folder',
@@ -319,10 +339,24 @@ const pl = {
           'Usunąć folder {{name}} wraz z całą zawartością? Tej operacji nie można cofnąć.',
         uploading: 'Przesyłanie…',
         uploadFailed: 'Przesyłanie nie powiodło się',
+        exists: '{{name}} już istnieje',
         download: 'Pobierz',
         delete: 'Usuń',
         deleteTitle: 'Usuń plik',
-        deleteConfirm: 'Usunąć {{name}} z nośnika?'
+        deleteConfirm: 'Usunąć {{name}} z nośnika?',
+        folder: 'Folder',
+        itemCount: 'Liczba elementów: {{count}}',
+        up: 'Przejdź do folderu nadrzędnego',
+        uploadButton: 'Prześlij',
+        uploadFolder: 'Prześlij folder',
+        newFolder: 'Nowy folder',
+        newFolderPlaceholder: 'Nazwa folderu',
+        create: 'Utwórz',
+        dropHint: 'Upuść tutaj pliki, aby przesłać je do tego folderu',
+        view: {
+          list: 'Widok listy',
+          grid: 'Widok ikon'
+        }
       },
       yes: 'Tak',
       no: 'Nie'
@@ -357,7 +391,29 @@ const pl = {
       flowControlHard: 'Sprzętowe',
       dataBits: 'Bity danych',
       stopBits: 'Bity stopu',
-      confirm: 'Ok'
+      confirm: 'Ok',
+      sessionUnavailable: 'Ta sesja terminala została zakończona lub nie istnieje',
+      sessionLimit: 'Osiągnięto limit sesji terminala',
+      sessionLimitHint: 'Zamknij istniejącą sesję terminala przed otwarciem kolejnej.',
+      newTerminal: 'Otwórz nowy terminal',
+      selectSession: 'Wybierz sesję terminala',
+      newSession: 'Nowa sesja',
+      noSessions: 'Brak wcześniejszych sesji',
+      reuseHint: 'Ponowne użycie połączonej sesji przejmie ją z jej strony.',
+      takenOver: 'Ta sesja terminala została otwarta na innej stronie',
+      takenOverHint: 'Sesja może być używana tylko przez jedną stronę naraz.',
+      unresponsive: 'Terminal nie odpowiada',
+      lastResponse: 'Terminal ostatnio odpowiedział o {{time}} ({{seconds}} s temu)',
+      reconnect: 'Połącz ponownie',
+      refreshPage: 'Odśwież stronę',
+      closedRemotely: 'Ta sesja terminala została zamknięta na stronie ustawień',
+      closedRemotelyHint: 'Sesja została zamknięta zdalnie. Otwórz nowy terminal, aby kontynuować.',
+      sessionEnded: 'Sesja terminala została zakończona',
+      sessionEndedHint:
+        'Sesja została zakończona na urządzeniu. Otwórz nowy terminal, aby kontynuować.',
+      remoteClosed: 'Rozłączono przez urządzenie zdalne',
+      remoteClosedHint:
+        'Połączenie zostało zamknięte zdalnie. Połącz ponownie lub otwórz nowy terminal, aby kontynuować.'
     },
     wol: {
       title: 'Wake-on-LAN',
@@ -389,6 +445,45 @@ const pl = {
       cancelBtn: 'Nie'
     },
     settings: {
+      terminal: {
+        sessionLimitHint: 'Ustaw maksymalną liczbę sesji; 0 oznacza brak limitu.',
+        sessionLimit: 'Limit sesji terminala',
+        maxSessions: 'Maksymalna liczba sesji',
+        sessionsUnit: 'sesje',
+        saveSessionLimit: 'Zapisz',
+        sessionLimitSaved: 'Zapisano limit sesji terminala',
+        title: 'Terminal',
+        description:
+          'Zarządzaj terminalami internetowymi otwartymi z dowolnej strony lub przeglądarki. Zamknięcie sesji natychmiast rozłącza jej stronę terminala.',
+        refresh: 'Odśwież',
+        empty: 'Nie ma obecnie otwartej sesji terminala',
+        shell: 'Terminal NanoKVM',
+        serial: 'Terminal szeregowy',
+        serialParams: '{{port}} @ {{baud}}',
+        close: 'Zamknij',
+        closeTitle: 'Zamknąć ten terminal?',
+        closeDesc: 'Strona terminala zostanie natychmiast rozłączona.',
+        closeOk: 'Zamknij',
+        closeCancel: 'Anuluj',
+        failed: 'Operacja nie powiodła się',
+        startedAt: 'Sesja rozpoczęta {{time}} ({{duration}} temu)',
+        elapsedSeconds: '{{seconds}} s',
+        elapsedMinutes: '{{minutes}} min',
+        elapsedHours: '{{hours}} godz. {{minutes}} min',
+        reconnect: 'Połącz ponownie',
+        attached: 'Połączono',
+        detached: 'Rozłączono',
+        reconnectTitle: 'Przejąć ten terminal?',
+        reconnectDesc:
+          'Ta sesja jest połączona na innej stronie. Ponowne połączenie rozłączy tę stronę.',
+        reconnectOk: 'Połącz ponownie',
+        reconnectCancel: 'Anuluj',
+        rename: 'Zmień nazwę',
+        renameTitle: 'Zmień nazwę terminala',
+        renamePlaceholder: 'Pozostaw puste, aby użyć domyślnej nazwy',
+        renameOk: 'Zapisz',
+        renameCancel: 'Anuluj'
+      },
       title: 'Ustawienia',
       mcp: {
         title: 'Usługa MCP',
@@ -532,7 +627,8 @@ const pl = {
         diskCancelMount:
           'Enabling the virtual disk cancels the mounted image and interrupts a running image download or upload. Continue?',
         diskBreakDownload: 'Enabling the virtual disk interrupts the image download. Continue?',
-        attention: 'Uwaga'
+        attention: 'Uwaga',
+        updateFailed: 'Nie udało się zaktualizować urządzenia wirtualnego'
       },
       network: {
         title: 'Sieć',
@@ -691,7 +787,69 @@ const pl = {
           passwordUpdated: 'Zaktualizowano hasło',
           loadFailed: 'Nie udało się wczytać użytkowników',
           saveFailed: 'Nie udało się zapisać użytkownika',
-          deleteFailed: 'Nie udało się usunąć użytkownika'
+          deleteFailed: 'Nie udało się usunąć użytkownika',
+          editPermissions: 'Uprawnienia',
+          mcpLossTitle: 'Odbierz dostęp MCP',
+          mcpLossDesc:
+            '{{name}} utraci dostęp MCP. Klucz API MCP jest wspólny dla całego urządzenia, więc jego kopia działa, dopóki klucz nie zostanie wygenerowany ponownie. Ponowne wygenerowanie rozłącza wszystkich klientów MCP, dopóki nie otrzymają nowego klucza.',
+          mcpLossRotate: 'Wygeneruj ponownie klucz API MCP',
+          mcpLossKeep:
+            'Obecny klucz pozostaje ważny, a każdy, kto ma kopię, nadal może sterować klawiaturą i myszą. Możesz go wygenerować ponownie później w ustawieniach MCP.',
+          mcpKeyRotated:
+            'Klucz API MCP wygenerowany ponownie. Klienci MCP potrzebują nowego klucza.'
+        },
+        permissions: {
+          title: 'Uprawnienia',
+          editTitle: 'Edytuj uprawnienia',
+          save: 'Zapisz',
+          saved: 'Zapisano',
+          close: 'Zamknij',
+          groupConsole: 'Konsola',
+          groupTarget: 'Maszyna docelowa',
+          groupLibrary: 'Biblioteka nośników',
+          groupHost: 'To urządzenie',
+          groupServices: 'Usługi',
+          consoleView: 'Podgląd ekranu',
+          consoleControl: 'Klawiatura i mysz',
+          power: 'Zasilanie i wybudzanie',
+          mediumAttach: 'Podłącz nośnik',
+          libraryRead: 'Przeglądaj bibliotekę',
+          libraryWrite: 'Zarządzaj biblioteką',
+          terminal: 'Terminal i skrypty',
+          device: 'Ustawienia urządzenia',
+          network: 'Ustawienia sieci',
+          update: 'Aktualizacja systemu',
+          mcp: 'Usługa MCP',
+          tailscale: 'Tailscale',
+          ai: 'Asystent AI',
+          effectConsoleView:
+            'Pokazuje ekran maszyny docelowej i ustawia tryb wideo, rozdzielczość, liczbę klatek i jakość wspólne dla wszystkich widzów.',
+          effectConsoleControl: 'Wysyła wejście z klawiatury i myszy do maszyny docelowej.',
+          effectPower:
+            'Włącza, wyłącza i resetuje maszynę docelową oraz zarządza listą urządzeń Wake-on-LAN.',
+          effectMediumAttach:
+            'Montuje i odłącza nośniki na maszynie docelowej oraz wymienia z nią pliki przez współdzieloną partycję.',
+          effectLibraryRead: 'Wyświetla i pobiera obrazy oraz pliki w nich zawarte.',
+          effectLibraryWrite: 'Wysyła, tworzy i usuwa obrazy oraz zmienia pliki w nich zawarte.',
+          effectTerminal: 'Daje powłokę root na tym urządzeniu, z pominięciem sesji webowej.',
+          effectDevice:
+            'Umożliwia włączenie SSH (również root), restart urządzenia, udostępnienie surowej partycji danych maszynie docelowej oraz zmianę ustawień OLED, HDMI, mDNS, pamięci i swap.',
+          effectNetwork: 'Zmienia Wi-Fi, DNS i TLS, co może odciąć to urządzenie od sieci.',
+          effectUpdate: 'Instaluje firmware i pakiety aplikacji.',
+          effectMcp:
+            'Wydaje klucz API obejmujący całe urządzenie, który steruje klawiaturą, myszą i zrzutami ekranu poza sesją webową; kopia działa po odebraniu uprawnienia, chyba że klucz zostanie wygenerowany ponownie, co jest proponowane przy usuwaniu uprawnienia.',
+          effectTailscale: 'Dołącza to urządzenie do sieci VPN typu mesh.',
+          effectAi:
+            'Steruje urządzeniem przez lokalny interfejs, którego pozostałe uprawnienia nie ograniczają, więc oznacza to pełną kontrolę nad urządzeniem.',
+          fullControlWarning: 'Te uprawnienia oznaczają pełną kontrolę nad urządzeniem:',
+          emptyWarning:
+            'To konto nie będzie miało żadnych funkcji i będzie mogło się tylko zalogować.',
+          impliedBy: 'Zawarte przez {{name}}',
+          grantCount_one: '{{count}} uprawnienie',
+          grantCount: '{{count}} uprawnień',
+          adminAll: 'Administratorzy mają wszystkie uprawnienia',
+          catalogFailed:
+            'Nie udało się wczytać listy uprawnień. Zamknij to okno i spróbuj ponownie.'
         }
       }
     },

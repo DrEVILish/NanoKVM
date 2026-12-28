@@ -1,71 +1,50 @@
-#ifndef __KVM_MMF_HPP__
-#define __KVM_MMF_HPP__
+#pragma once
 
-#include "stdint.h"
+#include <stdint.h>
 
-typedef struct {
-    uint8_t *data[8];
-    int data_size[8];
-    int count;
-} mmf_stream_t;
+// VI -> VPSS -> VENC, with no application queue of encoded frames.
+namespace kvm_mmf __attribute__((visibility("default"))) {
 
-typedef struct {
-    uint8_t type;           // 0, jpg; 1, h265; 2, h264
-    int w;
-	int h;
-	int fmt;
-	uint8_t jpg_quality;	// jpeg
-	int gop;				// h264
-	int intput_fps;			// h264
-	int output_fps;			// h264
-	int bitrate;			// h264
-} mmf_venc_cfg_t;
+enum Codec { MJPEG = 0, H264 = 1 };
 
-// init sys
-int mmf_init(void);
-int mmf_deinit(void);
-int mmf_try_deinit(bool force);
-bool mmf_is_init(void);
+struct InputTiming {
+    uint32_t width = 0, height = 0;
+    uint32_t htotal = 0, vtotal = 0;
+    uint32_t fps_millihz = 0; // Zero means unknown, not 60 Hz.
+};
 
-// manage vi channels(vi->vpssgroup->vpss->frame)
-int mmf_get_vi_unused_channel(void);
-int mmf_vi_init(void);
-int mmf_vi_deinit(void);
-int mmf_add_vi_channel_with_enc(int ch, int width, int height, int format);
-int mmf_add_vi_channel(int ch, int width, int height, int format);
-int mmf_del_vi_channel(int ch);
-int mmf_del_vi_channel_all(void);
-int mmf_reset_vi_channel(int ch, int width, int height, int format);
-bool mmf_vi_chn_is_open(int ch);
-int mmf_vi_aligned_width(int ch);
-void mmf_set_vi_hmirror(int ch, bool en);
-void mmf_set_vi_vflip(int ch, bool en);
-void mmf_get_vi_hmirror(int ch, bool *en);
-void mmf_get_vi_vflip(int ch, bool *en);
+inline bool supported_input(const InputTiming &input)
+{
+    return input.width >= 32 && input.width <= 1920 && input.width % 2 == 0 &&
+           input.height >= 4 && input.height <= 1080 && input.height % 2 == 0;
+}
 
-// get vi frame
-int mmf_vi_frame_pop(int ch, void **data, int *len, int *width, int *height, int *format);
-void mmf_vi_frame_free(int ch);
-// Release the current VI frame immediately. mmf_vi_frame_free() defers
-// release so the frame can be sent directly to VENC without a second copy.
-void mmf_vi_frame_release(int ch);
+inline bool same_input(const InputTiming &a, const InputTiming &b)
+{
+    // Match the driver's tolerance for clock measurement noise.
+    return a.width == b.width && a.height == b.height &&
+           a.htotal == b.htotal && a.vtotal == b.vtotal &&
+           (uint64_t(a.fps_millihz) + 500) / 1000 ==
+           (uint64_t(b.fps_millihz) + 500) / 1000 &&
+           (a.fps_millihz == 0) == (b.fps_millihz == 0);
+}
 
-// invert format
-int mmf_invert_format_to_maix(int mmf_format);
-int mmf_invert_format_to_mmf(int maix_format);
+struct Frame {
+    uint8_t *data = nullptr;
+    uint32_t size = 0;
+    uint64_t timestamp = 0; // SDK capture PTS, in microseconds.
+    uint64_t token = 0;
+    bool keyframe = false;
+};
 
-// venc
-int mmf_enc_jpg_init(int ch, int w, int h, int format, int quality);
-int mmf_enc_jpg_deinit(int ch);
-int mmf_enc_jpg_push(int ch, uint8_t *data, int w, int h, int format);
-int mmf_enc_jpg_push_with_quality(int ch, uint8_t *data, int w, int h, int format, int quality);
-int mmf_enc_jpg_pop(int ch, uint8_t **data, int *size);
-int mmf_enc_jpg_free(int ch);
-int mmf_add_venc_channel(int ch, mmf_venc_cfg_t *cfg);
-int mmf_del_venc_channel(int ch);
-int mmf_del_venc_channel_all();
-int mmf_venc_push(int ch, uint8_t *data, int w, int h, int format);
-int mmf_venc_pop(int ch, mmf_stream_t *stream);
-int mmf_venc_free(int ch);
+// Configure only confirmed CSI input; identical timing keeps the pipeline.
+// Failure leaves acquisition disabled. No implicit initialization in acquire.
+bool configure(const InputTiming &input);
+bool deinitialize();
+void stop(Codec codec);
 
-#endif // __KVM_MMF_HPP__
+int acquire(Codec codec, uint16_t width, uint16_t height, uint16_t quality,
+            uint16_t fps, uint8_t gop, Frame *frame);
+void release(Codec codec, uint64_t token);
+
+} // namespace kvm_mmf

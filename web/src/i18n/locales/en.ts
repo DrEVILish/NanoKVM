@@ -61,6 +61,18 @@ const en = {
         verifyBtn: 'Verify'
       }
     },
+    desktop: {
+      readOnly: 'View Only',
+      readOnlyTip:
+        'This account cannot send keyboard or mouse input to the target machine, so the console only shows the screen.'
+    },
+    noConsole: {
+      title: 'This account has no console access',
+      description:
+        'It was granted other capabilities. Open one of the pages it can use, or ask an administrator for console access.',
+      nothing: 'This account has no feature permissions yet. Ask an administrator to grant some.'
+    },
+
     screen: {
       scale: 'Scale',
       title: 'Screen',
@@ -216,6 +228,11 @@ const en = {
       }
     },
     storage: {
+      cards: {
+        mount: 'Disk mount',
+        share: 'File sharing'
+      },
+      close: 'Close',
       title: 'Images & File sharing',
       empty:
         'No images yet. Upload an ISO or IMG, or copy one onto the disk from the target machine.',
@@ -269,7 +286,9 @@ const en = {
       enableDisk: {
         title: 'Enable the virtual disk?',
         desc: 'Mounting a medium needs the virtual disk, which is currently switched off. Enable it now? The keyboard and mouse of the target machine will disconnect for a moment.',
-        menuHint: 'The virtual disk is disabled. Enable it in Settings - Device.'
+        menuHint: 'The virtual disk is disabled. Enable it in Settings - Device.',
+        askDevice:
+          'The virtual disk is disabled. An account with the device permission has to enable it first.'
       },
       add: {
         title: 'Add media',
@@ -286,7 +305,8 @@ const en = {
         downloading: 'Downloading {{name}}',
         done: '{{name}} is ready',
         checksumFailed: 'The image does not match the SHA-256 checksum.',
-        blocked: 'The target machine is using the disk',
+        blocked:
+          'The target machine is using the disk. Safely eject the virtual USB drive on the target machine, then turn off the Virtual Disk switch in Settings > Device.',
         copyHint:
           'You can also copy an image into the data partition over SCP, or from the target machine.'
       },
@@ -308,7 +328,8 @@ const en = {
           size: 'Size',
           type: 'Type',
           asc: 'Ascending',
-          desc: 'Descending'
+          desc: 'Descending',
+          modified: 'Modified'
         },
         upload: 'Upload a file into the medium',
         deleteFolderTitle: 'Delete folder',
@@ -316,10 +337,24 @@ const en = {
           'Delete the folder {{name}} and everything inside it? This cannot be undone.',
         uploading: 'Uploading…',
         uploadFailed: 'Upload failed',
+        exists: '{{name}} already exists',
         download: 'Download',
         delete: 'Delete',
         deleteTitle: 'Delete file',
-        deleteConfirm: 'Delete {{name}} from the medium?'
+        deleteConfirm: 'Delete {{name}} from the medium?',
+        folder: 'Folder',
+        itemCount: 'Items: {{count}}',
+        up: 'Up to the parent folder',
+        uploadButton: 'Upload',
+        uploadFolder: 'Upload folder',
+        newFolder: 'New folder',
+        newFolderPlaceholder: 'Folder name',
+        create: 'Create',
+        dropHint: 'Drop files here to upload them into this folder',
+        view: {
+          list: 'List view',
+          grid: 'Icon view'
+        }
       },
       yes: 'Yes',
       no: 'No'
@@ -354,7 +389,28 @@ const en = {
       flowControlHard: 'Hard',
       dataBits: 'Data bits',
       stopBits: 'Stop bits',
-      confirm: 'Ok'
+      confirm: 'Ok',
+      sessionUnavailable: 'This terminal session has ended or does not exist',
+      sessionLimit: 'Terminal session limit reached',
+      sessionLimitHint: 'Close an existing terminal session before opening another.',
+      newTerminal: 'Open a new terminal',
+      selectSession: 'Select a terminal session',
+      newSession: 'New session',
+      noSessions: 'No previous sessions',
+      reuseHint: 'Reusing an attached session takes it over from its page.',
+      takenOver: 'This terminal session was opened in another page',
+      takenOverHint: 'A session can be used by one page at a time.',
+      unresponsive: 'Terminal is not responding',
+      lastResponse: 'The terminal last responded at {{time}} ({{seconds}} seconds ago)',
+      reconnect: 'Reconnect',
+      refreshPage: 'Refresh Page',
+      closedRemotely: 'This terminal session was closed from the settings page',
+      closedRemotelyHint: 'The session was closed remotely. Open a new terminal to continue.',
+      sessionEnded: 'Terminal session ended',
+      sessionEndedHint: 'The session was ended on the device. Open a new terminal to continue.',
+      remoteClosed: 'Disconnected by the remote device',
+      remoteClosedHint:
+        'The connection was closed remotely. Reconnect or open a new terminal to continue.'
     },
     wol: {
       title: 'Wake-on-LAN',
@@ -404,6 +460,45 @@ const en = {
         copyFailed: 'Copy failed. Copy manually.',
         okBtn: 'Confirm',
         cancelBtn: 'Cancel'
+      },
+      terminal: {
+        title: 'Terminal',
+        description:
+          'Manage the web terminals opened from any page or browser. Closing a session disconnects its terminal page immediately.',
+        refresh: 'Refresh',
+        empty: 'No terminal session is currently open',
+        shell: 'NanoKVM Terminal',
+        serial: 'Serial Terminal',
+        serialParams: '{{port}} @ {{baud}}',
+        close: 'Close',
+        closeTitle: 'Close this terminal?',
+        closeDesc: 'The terminal page will be disconnected immediately.',
+        closeOk: 'Close',
+        closeCancel: 'Cancel',
+        failed: 'Operation failed',
+        startedAt: 'Session started {{time}} ({{duration}} ago)',
+        elapsedSeconds: '{{seconds}}s',
+        elapsedMinutes: '{{minutes}} min',
+        elapsedHours: '{{hours}} h {{minutes}} min',
+        reconnect: 'Reconnect',
+        attached: 'Attached',
+        detached: 'Detached',
+        reconnectTitle: 'Take over this terminal?',
+        reconnectDesc:
+          'This session is connected in another page. Reconnecting will disconnect that page.',
+        reconnectOk: 'Reconnect',
+        reconnectCancel: 'Cancel',
+        rename: 'Rename',
+        renameTitle: 'Rename terminal',
+        renamePlaceholder: 'Leave empty to use the default name',
+        renameOk: 'Save',
+        renameCancel: 'Cancel',
+        sessionLimit: 'Terminal session limit',
+        sessionLimitHint: 'Set the maximum number of sessions; enter 0 for unlimited sessions.',
+        maxSessions: 'Maximum sessions',
+        sessionsUnit: 'sessions',
+        saveSessionLimit: 'Save',
+        sessionLimitSaved: 'Terminal session limit saved'
       },
       about: {
         title: 'About NanoKVM',
@@ -525,7 +620,8 @@ const en = {
         diskCancelMount:
           'Enabling the virtual disk cancels the mounted image and interrupts a running image download or upload. Continue?',
         diskBreakDownload: 'Enabling the virtual disk interrupts the image download. Continue?',
-        attention: 'Attention'
+        attention: 'Attention',
+        updateFailed: 'Failed to update the virtual device'
       },
       network: {
         title: 'Network',
@@ -683,7 +779,68 @@ const en = {
           passwordUpdated: 'Password updated',
           loadFailed: 'Failed to load users',
           saveFailed: 'Failed to save user',
-          deleteFailed: 'Failed to delete user'
+          deleteFailed: 'Failed to delete user',
+          editPermissions: 'Permissions',
+          mcpLossTitle: 'Revoke MCP access',
+          mcpLossDesc:
+            '{{name}} will lose MCP access. The MCP API key is shared by the whole device, so a copy of it keeps working until the key is regenerated. Regenerating it disconnects every MCP client until it is given the new key.',
+          mcpLossRotate: 'Regenerate the MCP API key',
+          mcpLossKeep:
+            'The current key stays valid, and whoever has a copy can still control the keyboard and mouse. You can regenerate it later in the MCP settings.',
+          mcpKeyRotated: 'MCP API key regenerated. MCP clients need the new key.'
+        },
+        permissions: {
+          title: 'Permissions',
+          editTitle: 'Edit Permissions',
+          save: 'Save',
+          saved: 'Saved',
+          close: 'Close',
+          groupConsole: 'Console',
+          groupTarget: 'Target machine',
+          groupLibrary: 'Media library',
+          groupHost: 'This device',
+          groupServices: 'Services',
+          consoleView: 'Watch the screen',
+          consoleControl: 'Keyboard & mouse',
+          power: 'Power & wake',
+          mediumAttach: 'Attach a medium',
+          libraryRead: 'Browse the media library',
+          libraryWrite: 'Manage the media library',
+          terminal: 'Terminal & scripts',
+          device: 'Device settings',
+          network: 'Network settings',
+          update: 'System update',
+          mcp: 'MCP service',
+          tailscale: 'Tailscale',
+          ai: 'AI assistant',
+          effectConsoleView:
+            'Shows the target screen, and sets the video mode, resolution, frame rate and quality that every viewer shares.',
+          effectConsoleControl: 'Sends keyboard and mouse input to the target machine.',
+          effectPower:
+            'Powers on, powers off and resets the target machine, and manages the Wake-on-LAN device list.',
+          effectMediumAttach:
+            'Mounts and ejects media on the target machine, and exchanges files with it through the shared partition.',
+          effectLibraryRead: 'Lists and downloads the images and the files inside them.',
+          effectLibraryWrite:
+            'Uploads, creates and deletes images, and changes the files inside them.',
+          effectTerminal: 'Gives a root shell on this device, without the web session in between.',
+          effectDevice:
+            'Enables SSH (also root), reboots the device, hands the raw data partition to the target machine, and changes the OLED, HDMI, mDNS, memory and swap settings.',
+          effectNetwork: 'Changes Wi-Fi, DNS and TLS, which can take this device off the network.',
+          effectUpdate: 'Installs firmware and application packages.',
+          effectMcp:
+            'Issues a device-wide API key that drives the keyboard, mouse and screenshots outside the web session; a copied key keeps working after this grant is revoked unless the key is regenerated, which is offered when the grant is removed.',
+          effectTailscale: 'Joins this device to a VPN mesh.',
+          effectAi:
+            'Drives the device through a local interface that the other grants do not restrict, so this is effectively full device control.',
+          fullControlWarning: 'These grants amount to full device control:',
+          emptyWarning: 'This account will have no features at all and can only sign in.',
+          impliedBy: 'Included by {{name}}',
+          grantCount_one: '{{count}} grant',
+          grantCount: '{{count}} grants',
+          adminAll: 'Administrators hold every permission',
+          catalogFailed:
+            'The permission catalog could not be loaded. Close this dialog and try again.'
         }
       }
     },

@@ -63,6 +63,17 @@ const hu = {
         verifyBtn: 'Ellenőrizze'
       }
     },
+    desktop: {
+      readOnly: 'Csak megtekintés',
+      readOnlyTip:
+        'Ez a fiók nem tud billentyűzet- vagy egérbemenetet küldeni a célgépnek, ezért a konzol csak a képernyőt jeleníti meg.'
+    },
+    noConsole: {
+      title: 'Ennek a fióknak nincs konzolhozzáférése',
+      description:
+        'Más képességeket kapott. Nyissa meg az egyik használható oldalt, vagy kérjen konzolhozzáférést egy adminisztrátortól.',
+      nothing: 'Ennek a fióknak még nincs engedélye. Kérjen engedélyeket egy adminisztrátortól.'
+    },
     screen: {
       scale: 'Skála',
       title: 'Képernyő',
@@ -221,6 +232,11 @@ const hu = {
       }
     },
     storage: {
+      cards: {
+        mount: 'Lemez csatlakoztatása',
+        share: 'Fájlmegosztás'
+      },
+      close: 'Bezárás',
       title: 'Képek és fájlmegosztás',
       empty:
         'Még nincsenek képek. Töltsön fel egy ISO vagy IMG fájlt, vagy másoljon egyet a lemezre a célgépről.',
@@ -274,7 +290,10 @@ const hu = {
       enableDisk: {
         title: 'Bekapcsolja a virtuális lemezt?',
         desc: 'Az adathordozó csatlakoztatásához a virtuális lemez kell, amely jelenleg ki van kapcsolva. Bekapcsolja? A célgép billentyűzete és egere egy pillanatra leválik.',
-        menuHint: 'A virtuális lemez ki van kapcsolva. Kapcsolja be a Beállítások - Eszköz menüben.'
+        menuHint:
+          'A virtuális lemez ki van kapcsolva. Kapcsolja be a Beállítások - Eszköz menüben.',
+        askDevice:
+          'A virtuális lemez ki van kapcsolva. Előbb egy eszköz-engedéllyel rendelkező fióknak kell bekapcsolnia.'
       },
       add: {
         title: 'Adathordozó hozzáadása',
@@ -291,7 +310,8 @@ const hu = {
         downloading: '{{name}} letöltése',
         done: '{{name}} elkészült',
         checksumFailed: 'A lemezkép nem egyezik a SHA-256 ellenőrzőösszeggel.',
-        blocked: 'A célgép használja a lemezt',
+        blocked:
+          'A célgép használja a lemezt. Biztonságosan válassza le a virtuális USB-meghajtót a célgépen, majd kapcsolja ki a Virtuális lemez kapcsolót a Beállítások > Eszköz menüben.',
         copyHint:
           'A képet SCP-vel is a data partícióra másolhatja, vagy a célgépről is átmásolhatja.'
       },
@@ -314,7 +334,8 @@ const hu = {
           size: 'Méret',
           type: 'Típus',
           asc: 'Növekvő',
-          desc: 'Csökkenő'
+          desc: 'Csökkenő',
+          modified: 'Módosítva'
         },
         upload: 'Fájl feltöltése az adathordozóra',
         deleteFolderTitle: 'Mappa törlése',
@@ -322,10 +343,24 @@ const hu = {
           'Törli a(z) {{name}} mappát és a teljes tartalmát? Ez nem vonható vissza.',
         uploading: 'Feltöltés…',
         uploadFailed: 'A feltöltés nem sikerült',
+        exists: '{{name}} már létezik',
         download: 'Letöltés',
         delete: 'Törlés',
         deleteTitle: 'Fájl törlése',
-        deleteConfirm: 'Törli a következőt: {{name}} az adathordozóról?'
+        deleteConfirm: 'Törli a következőt: {{name}} az adathordozóról?',
+        folder: 'Mappa',
+        itemCount: 'Elemek száma: {{count}}',
+        up: 'Ugrás a szülőmappába',
+        uploadButton: 'Feltöltés',
+        uploadFolder: 'Mappa feltöltése',
+        newFolder: 'Új mappa',
+        newFolderPlaceholder: 'Mappa neve',
+        create: 'Létrehozás',
+        dropHint: 'Húzza ide a fájlokat a mappába való feltöltéshez',
+        view: {
+          list: 'Listanézet',
+          grid: 'Ikonnézet'
+        }
       },
       yes: 'Igen',
       no: 'Nem'
@@ -360,7 +395,29 @@ const hu = {
       flowControlHard: 'Hardveres',
       dataBits: 'Adatbitek',
       stopBits: 'Stop bitek',
-      confirm: 'Ok'
+      confirm: 'Ok',
+      sessionUnavailable: 'Ez a terminálmunkamenet befejeződött vagy nem létezik',
+      sessionLimit: 'Elérte a terminálmunkamenetek korlátját',
+      sessionLimitHint: 'Új terminál megnyitása előtt zárjon be egy meglévő terminálmunkamenetet.',
+      newTerminal: 'Új terminál megnyitása',
+      selectSession: 'Terminálmunkamenet kiválasztása',
+      newSession: 'Új munkamenet',
+      noSessions: 'Nincsenek korábbi munkamenetek',
+      reuseHint: 'Egy csatlakoztatott munkamenet újrahasználata átveszi azt az oldalától.',
+      takenOver: 'Ezt a terminálmunkamenetet egy másik oldalon nyitották meg',
+      takenOverHint: 'Egy munkamenet egyszerre csak egy oldalon használható.',
+      unresponsive: 'A terminál nem válaszol',
+      lastResponse: 'A terminál utoljára ekkor válaszolt: {{time}} ({{seconds}} másodperce)',
+      reconnect: 'Újracsatlakozás',
+      refreshPage: 'Oldal frissítése',
+      closedRemotely: 'Ezt a terminálmunkamenetet a beállítások oldalról zárták be',
+      closedRemotelyHint: 'A munkamenetet távolról bezárták. A folytatáshoz nyisson új terminált.',
+      sessionEnded: 'A terminálmunkamenet befejeződött',
+      sessionEndedHint:
+        'A munkamenet az eszközön befejeződött. A folytatáshoz nyisson új terminált.',
+      remoteClosed: 'A távoli eszköz bontotta a kapcsolatot',
+      remoteClosedHint:
+        'A kapcsolatot távolról bezárták. A folytatáshoz csatlakozzon újra vagy nyisson új terminált.'
     },
     wol: {
       title: 'Wake-on-LAN',
@@ -392,6 +449,45 @@ const hu = {
       cancelBtn: 'Nem'
     },
     settings: {
+      terminal: {
+        sessionLimitHint: 'Állítsa be a munkamenetek maximális számát; a 0 korlátlant jelent.',
+        sessionLimit: 'Terminál-munkamenetek korlátja',
+        maxSessions: 'Munkamenetek maximális száma',
+        sessionsUnit: 'munkamenet',
+        saveSessionLimit: 'Mentés',
+        sessionLimitSaved: 'A terminál-munkamenetek korlátja mentve',
+        title: 'Terminál',
+        description:
+          'Bármely oldalról vagy böngészőből megnyitott webterminálok kezelése. Egy munkamenet bezárása azonnal bontja a termináloldal kapcsolatát.',
+        refresh: 'Frissítés',
+        empty: 'Jelenleg nincs megnyitott terminálmunkamenet',
+        shell: 'NanoKVM terminál',
+        serial: 'Soros terminál',
+        serialParams: '{{port}} @ {{baud}}',
+        close: 'Bezárás',
+        closeTitle: 'Bezárja ezt a terminált?',
+        closeDesc: 'A termináloldal azonnal leválasztásra kerül.',
+        closeOk: 'Bezárás',
+        closeCancel: 'Mégse',
+        failed: 'A művelet sikertelen',
+        startedAt: 'Munkamenet indítva: {{time}} ({{duration}} ezelőtt)',
+        elapsedSeconds: '{{seconds}} mp',
+        elapsedMinutes: '{{minutes}} perc',
+        elapsedHours: '{{hours}} ó {{minutes}} perc',
+        reconnect: 'Újracsatlakozás',
+        attached: 'Csatlakoztatva',
+        detached: 'Leválasztva',
+        reconnectTitle: 'Átveszi ezt a terminált?',
+        reconnectDesc:
+          'Ez a munkamenet egy másik oldalon csatlakozik. Az újracsatlakozás leválasztja azt az oldalt.',
+        reconnectOk: 'Újracsatlakozás',
+        reconnectCancel: 'Mégse',
+        rename: 'Átnevezés',
+        renameTitle: 'Terminál átnevezése',
+        renamePlaceholder: 'Hagyja üresen az alapértelmezett név használatához',
+        renameOk: 'Mentés',
+        renameCancel: 'Mégse'
+      },
       title: 'Beállítások',
       mcp: {
         title: 'MCP-szolgáltatás',
@@ -534,7 +630,8 @@ const hu = {
         diskCancelMount:
           'Enabling the virtual disk cancels the mounted image and interrupts a running image download or upload. Continue?',
         diskBreakDownload: 'Enabling the virtual disk interrupts the image download. Continue?',
-        attention: 'Figyelem'
+        attention: 'Figyelem',
+        updateFailed: 'A virtuális eszköz frissítése nem sikerült'
       },
       network: {
         title: 'Hálózat',
@@ -693,7 +790,68 @@ const hu = {
           passwordUpdated: 'Jelszó frissítve',
           loadFailed: 'A felhasználókat nem sikerült betölteni',
           saveFailed: 'A felhasználót nem sikerült menteni',
-          deleteFailed: 'A felhasználót nem sikerült törölni'
+          deleteFailed: 'A felhasználót nem sikerült törölni',
+          editPermissions: 'Engedélyek',
+          mcpLossTitle: 'MCP-hozzáférés visszavonása',
+          mcpLossDesc:
+            '{{name}} elveszíti az MCP-hozzáférést. Az MCP API-kulcsot az egész eszköz közösen használja, így egy másolata az újragenerálásig működik. Az újragenerálás minden MCP-klienst lecsatlakoztat, amíg meg nem kapják az új kulcsot.',
+          mcpLossRotate: 'MCP API-kulcs újragenerálása',
+          mcpLossKeep:
+            'A jelenlegi kulcs érvényes marad, és akinél másolat van, továbbra is vezérelheti a billentyűzetet és az egeret. Később az MCP-beállításokban újragenerálhatja.',
+          mcpKeyRotated: 'MCP API-kulcs újragenerálva. Az MCP-klienseknek az új kulcs kell.'
+        },
+        permissions: {
+          title: 'Engedélyek',
+          editTitle: 'Engedélyek szerkesztése',
+          save: 'Mentés',
+          saved: 'Mentve',
+          close: 'Bezárás',
+          groupConsole: 'Konzol',
+          groupTarget: 'Célgép',
+          groupLibrary: 'Médiatár',
+          groupHost: 'Ez az eszköz',
+          groupServices: 'Szolgáltatások',
+          consoleView: 'Képernyő megtekintése',
+          consoleControl: 'Billentyűzet és egér',
+          power: 'Tápellátás és ébresztés',
+          mediumAttach: 'Médium csatolása',
+          libraryRead: 'Médiatár böngészése',
+          libraryWrite: 'Médiatár kezelése',
+          terminal: 'Terminál és szkriptek',
+          device: 'Eszközbeállítások',
+          network: 'Hálózati beállítások',
+          update: 'Rendszerfrissítés',
+          mcp: 'MCP szolgáltatás',
+          tailscale: 'Tailscale',
+          ai: 'AI-asszisztens',
+          effectConsoleView:
+            'Megjeleníti a célgép képernyőjét, és beállítja a minden néző által közösen használt videómódot, felbontást, képsebességet és minőséget.',
+          effectConsoleControl: 'Billentyűzet- és egérbevitelt küld a célgépnek.',
+          effectPower:
+            'Be- és kikapcsolja, valamint újraindítja a célgépet, és kezeli a Wake-on-LAN eszközlistát.',
+          effectMediumAttach:
+            'Csatolja és kiadja a médiumokat a célgépen, és a megosztott partíción keresztül fájlokat cserél vele.',
+          effectLibraryRead: 'Listázza és letölti a lemezképeket és a bennük lévő fájlokat.',
+          effectLibraryWrite:
+            'Feltölt, létrehoz és töröl lemezképeket, valamint módosítja a bennük lévő fájlokat.',
+          effectTerminal: 'Root shellt ad ezen az eszközön, a webes munkamenet megkerülésével.',
+          effectDevice:
+            'Lehetővé teszi az SSH bekapcsolását (ez is root), az eszköz újraindítását, a nyers adatpartíció átadását a célgépnek, valamint az OLED, HDMI, mDNS, memória és swap beállításainak módosítását.',
+          effectNetwork:
+            'Módosítja a Wi-Fi, DNS és TLS beállításokat, ami leválaszthatja ezt az eszközt a hálózatról.',
+          effectUpdate: 'Firmware-t és alkalmazáscsomagokat telepít.',
+          effectMcp:
+            'Eszközszintű API-kulcsot ad ki, amely a webes munkameneten kívül vezérli a billentyűzetet, az egeret és a képernyőképeket; egy másolat az engedély visszavonása után is működik, hacsak nem generálják újra a kulcsot, amit az engedély eltávolításakor felajánlunk.',
+          effectTailscale: 'Csatlakoztatja ezt az eszközt egy VPN-hálózathoz.',
+          effectAi:
+            'Olyan helyi felületen keresztül vezérli az eszközt, amelyet a többi engedély nem korlátoz, így gyakorlatilag teljes eszközvezérlést jelent.',
+          fullControlWarning: 'Ezek az engedélyek teljes eszközvezérlést jelentenek:',
+          emptyWarning: 'Ennek a fióknak nem lesz semmilyen funkciója, csak bejelentkezni tud.',
+          impliedBy: 'A(z) {{name}} tartalmazza',
+          grantCount_one: '{{count}} engedély',
+          grantCount: '{{count}} engedély',
+          adminAll: 'Az adminisztrátorok minden engedéllyel rendelkeznek',
+          catalogFailed: 'Az engedélylista nem tölthető be. Zárja be az ablakot, és próbálja újra.'
         }
       }
     },

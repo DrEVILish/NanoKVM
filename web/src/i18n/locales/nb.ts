@@ -63,6 +63,17 @@ const nb = {
         verifyBtn: 'Bekreft'
       }
     },
+    desktop: {
+      readOnly: 'Kun visning',
+      readOnlyTip:
+        'Denne kontoen kan ikke sende tastatur- eller musinndata til målmaskinen, så konsollen viser bare skjermen.'
+    },
+    noConsole: {
+      title: 'Denne kontoen har ikke konsoltilgang',
+      description:
+        'Den har fått andre tillatelser. Åpne en av sidene den kan bruke, eller be en administrator om konsoltilgang.',
+      nothing: 'Denne kontoen har ingen tillatelser ennå. Be en administrator om å gi noen.'
+    },
     screen: {
       scale: 'Skala',
       title: 'Skjerm',
@@ -219,6 +230,11 @@ const nb = {
       }
     },
     storage: {
+      cards: {
+        mount: 'Diskmontering',
+        share: 'Fildeling'
+      },
+      close: 'Lukk',
       title: 'Diskbilder og fildeling',
       empty:
         'Ingen bilder ennå. Last opp en ISO eller IMG, eller kopier en over til disken fra målmaskinen.',
@@ -272,7 +288,9 @@ const nb = {
       enableDisk: {
         title: 'Slå på den virtuelle disken?',
         desc: 'For å montere et medium trengs den virtuelle disken, som er slått av nå. Slå den på? Tastaturet og musen til målmaskinen kobles fra et øyeblikk.',
-        menuHint: 'Den virtuelle disken er slått av. Slå den på under Innstillinger - Enhet.'
+        menuHint: 'Den virtuelle disken er slått av. Slå den på under Innstillinger - Enhet.',
+        askDevice:
+          'Den virtuelle disken er slått av. En konto med enhetstillatelse må aktivere den først.'
       },
       add: {
         title: 'Legg til medium',
@@ -289,7 +307,8 @@ const nb = {
         downloading: 'Laster ned {{name}}',
         done: '{{name}} er klar',
         checksumFailed: 'Bildet samsvarer ikke med SHA-256-kontrollsummen.',
-        blocked: 'Målmaskinen bruker disken',
+        blocked:
+          'Målmaskinen bruker disken. Løs ut den virtuelle USB-disken på målmaskinen på en trygg måte, og slå deretter av Virtuell disk-bryteren under Innstillinger > Enhet.',
         copyHint: 'Du kan også kopiere et bilde til datapartisjonen via SCP, eller fra målmaskinen.'
       },
       files: {
@@ -311,17 +330,32 @@ const nb = {
           size: 'Størrelse',
           type: 'Type',
           asc: 'Stigende',
-          desc: 'Synkende'
+          desc: 'Synkende',
+          modified: 'Endret'
         },
         upload: 'Last opp en fil til mediet',
         deleteFolderTitle: 'Slett mappe',
         deleteFolderConfirm: 'Slette mappen {{name}} og alt innholdet? Dette kan ikke angres.',
         uploading: 'Laster opp…',
         uploadFailed: 'Opplasting mislyktes',
+        exists: '{{name}} finnes allerede',
         download: 'Last ned',
         delete: 'Slett',
         deleteTitle: 'Slett fil',
-        deleteConfirm: 'Vil du slette {{name}} fra mediet?'
+        deleteConfirm: 'Vil du slette {{name}} fra mediet?',
+        folder: 'Mappe',
+        itemCount: 'Antall elementer: {{count}}',
+        up: 'Gå til overordnet mappe',
+        uploadButton: 'Last opp',
+        uploadFolder: 'Last opp mappe',
+        newFolder: 'Ny mappe',
+        newFolderPlaceholder: 'Mappenavn',
+        create: 'Opprett',
+        dropHint: 'Slipp filer her for å laste dem opp til denne mappen',
+        view: {
+          list: 'Listevisning',
+          grid: 'Ikonvisning'
+        }
       },
       yes: 'Ja',
       no: 'Nei'
@@ -356,7 +390,28 @@ const nb = {
       flowControlHard: 'Maskinvare',
       dataBits: 'Databiter',
       stopBits: 'Stoppbiter',
-      confirm: 'Ok'
+      confirm: 'Ok',
+      sessionUnavailable: 'Denne terminaløkten er avsluttet eller finnes ikke',
+      sessionLimit: 'Grensen for terminaløkter er nådd',
+      sessionLimitHint: 'Lukk en eksisterende terminaløkt før du åpner en ny.',
+      newTerminal: 'Åpne en ny terminal',
+      selectSession: 'Velg en terminaløkt',
+      newSession: 'Ny økt',
+      noSessions: 'Ingen tidligere økter',
+      reuseHint: 'Gjenbruk av en tilkoblet økt overtar den fra siden dens.',
+      takenOver: 'Denne terminaløkten ble åpnet på en annen side',
+      takenOverHint: 'En økt kan bare brukes av én side om gangen.',
+      unresponsive: 'Terminalen svarer ikke',
+      lastResponse: 'Terminalen svarte sist {{time}} (for {{seconds}} sekunder siden)',
+      reconnect: 'Koble til igjen',
+      refreshPage: 'Oppdater siden',
+      closedRemotely: 'Denne terminaløkten ble lukket fra innstillingssiden',
+      closedRemotelyHint: 'Økten ble lukket eksternt. Åpne en ny terminal for å fortsette.',
+      sessionEnded: 'Terminaløkten er avsluttet',
+      sessionEndedHint: 'Økten ble avsluttet på enheten. Åpne en ny terminal for å fortsette.',
+      remoteClosed: 'Koblet fra av den eksterne enheten',
+      remoteClosedHint:
+        'Tilkoblingen ble lukket eksternt. Koble til igjen eller åpne en ny terminal for å fortsette.'
     },
     wol: {
       title: 'Wake-on-LAN',
@@ -388,6 +443,45 @@ const nb = {
       cancelBtn: 'Nei'
     },
     settings: {
+      terminal: {
+        sessionLimitHint: 'Angi maksimalt antall økter. 0 betyr ubegrenset.',
+        sessionLimit: 'Grense for terminaløkter',
+        maxSessions: 'Maksimalt antall økter',
+        sessionsUnit: 'økter',
+        saveSessionLimit: 'Lagre',
+        sessionLimitSaved: 'Grensen for terminaløkter er lagret',
+        title: 'Terminal',
+        description:
+          'Administrer webterminaler som er åpnet fra hvilken som helst side eller nettleser. Når du lukker en økt, kobles terminalsiden umiddelbart fra.',
+        refresh: 'Oppdater',
+        empty: 'Ingen terminaløkt er åpnet nå',
+        shell: 'NanoKVM-terminal',
+        serial: 'Seriell terminal',
+        serialParams: '{{port}} @ {{baud}}',
+        close: 'Lukk',
+        closeTitle: 'Lukke denne terminalen?',
+        closeDesc: 'Terminalsiden blir koblet fra umiddelbart.',
+        closeOk: 'Lukk',
+        closeCancel: 'Avbryt',
+        failed: 'Operasjonen mislyktes',
+        startedAt: 'Økt startet {{time}} (for {{duration}} siden)',
+        elapsedSeconds: '{{seconds}} s',
+        elapsedMinutes: '{{minutes}} min',
+        elapsedHours: '{{hours}} t {{minutes}} min',
+        reconnect: 'Koble til igjen',
+        attached: 'Tilkoblet',
+        detached: 'Frakoblet',
+        reconnectTitle: 'Overta denne terminalen?',
+        reconnectDesc:
+          'Denne økten er koblet til på en annen side. Å koble til igjen vil koble fra den siden.',
+        reconnectOk: 'Koble til igjen',
+        reconnectCancel: 'Avbryt',
+        rename: 'Gi nytt navn',
+        renameTitle: 'Gi terminalen nytt navn',
+        renamePlaceholder: 'La feltet stå tomt for å bruke standardnavnet',
+        renameOk: 'Lagre',
+        renameCancel: 'Avbryt'
+      },
       title: 'Innstillinger',
       mcp: {
         title: 'MCP-tjeneste',
@@ -528,7 +622,8 @@ const nb = {
         diskCancelMount:
           'Enabling the virtual disk cancels the mounted image and interrupts a running image download or upload. Continue?',
         diskBreakDownload: 'Enabling the virtual disk interrupts the image download. Continue?',
-        attention: 'Merknad'
+        attention: 'Merknad',
+        updateFailed: 'Kunne ikke oppdatere den virtuelle enheten'
       },
       network: {
         title: 'Nettverk',
@@ -687,7 +782,69 @@ const nb = {
           passwordUpdated: 'Passord oppdatert',
           loadFailed: 'Kunne ikke laste brukere',
           saveFailed: 'Kunne ikke lagre brukeren',
-          deleteFailed: 'Kunne ikke slette brukeren'
+          deleteFailed: 'Kunne ikke slette brukeren',
+          editPermissions: 'Tillatelser',
+          mcpLossTitle: 'Fjern MCP-tilgang',
+          mcpLossDesc:
+            '{{name}} mister MCP-tilgang. MCP-API-nøkkelen deles av hele enheten, så en kopi virker til nøkkelen genereres på nytt. Å generere den på nytt kobler fra alle MCP-klienter til de får den nye nøkkelen.',
+          mcpLossRotate: 'Generer MCP-API-nøkkelen på nytt',
+          mcpLossKeep:
+            'Den nåværende nøkkelen forblir gyldig, og den som har en kopi kan fortsatt styre tastatur og mus. Du kan generere den på nytt senere i MCP-innstillingene.',
+          mcpKeyRotated:
+            'MCP-API-nøkkelen er generert på nytt. MCP-klienter trenger den nye nøkkelen.'
+        },
+        permissions: {
+          title: 'Tillatelser',
+          editTitle: 'Rediger tillatelser',
+          save: 'Lagre',
+          saved: 'Lagret',
+          close: 'Lukk',
+          groupConsole: 'Konsoll',
+          groupTarget: 'Målmaskin',
+          groupLibrary: 'Mediebibliotek',
+          groupHost: 'Denne enheten',
+          groupServices: 'Tjenester',
+          consoleView: 'Se skjermen',
+          consoleControl: 'Tastatur og mus',
+          power: 'Strøm og vekking',
+          mediumAttach: 'Koble til et medium',
+          libraryRead: 'Bla gjennom biblioteket',
+          libraryWrite: 'Administrer biblioteket',
+          terminal: 'Terminal og skript',
+          device: 'Enhetsinnstillinger',
+          network: 'Nettverksinnstillinger',
+          update: 'Systemoppdatering',
+          mcp: 'MCP-tjeneste',
+          tailscale: 'Tailscale',
+          ai: 'AI-assistent',
+          effectConsoleView:
+            'Viser målmaskinens skjerm og setter videomodus, oppløsning, bildefrekvens og kvalitet som alle seere deler.',
+          effectConsoleControl: 'Sender tastatur- og musinndata til målmaskinen.',
+          effectPower:
+            'Slår på, slår av og restarter målmaskinen, og administrerer listen over Wake-on-LAN-enheter.',
+          effectMediumAttach:
+            'Monterer og løser ut medier på målmaskinen, og utveksler filer med den via den delte partisjonen.',
+          effectLibraryRead: 'Lister ut og laster ned avbildningene og filene i dem.',
+          effectLibraryWrite:
+            'Laster opp, oppretter og sletter avbildninger, og endrer filene i dem.',
+          effectTerminal: 'Gir et root-skall på denne enheten, uten nettsesjonen imellom.',
+          effectDevice:
+            'Gjør det mulig å slå på SSH (også root), restarte enheten, gi den rå datapartisjonen til målmaskinen og endre OLED, HDMI, mDNS, minne og swap.',
+          effectNetwork:
+            'Endrer Wi-Fi, DNS og TLS, noe som kan koble denne enheten fra nettverket.',
+          effectUpdate: 'Installerer fastvare og programpakker.',
+          effectMcp:
+            'Utsteder en API-nøkkel for hele enheten som styrer tastatur, mus og skjermbilder utenfor nettsesjonen; en kopi virker fortsatt etter at tillatelsen er trukket tilbake med mindre nøkkelen genereres på nytt, noe som tilbys når tillatelsen fjernes.',
+          effectTailscale: 'Kobler denne enheten til et VPN-nett.',
+          effectAi:
+            'Styrer enheten via et lokalt grensesnitt som de andre tillatelsene ikke begrenser, så dette tilsvarer full kontroll over enheten.',
+          fullControlWarning: 'Disse tillatelsene tilsvarer full kontroll over enheten:',
+          emptyWarning: 'Denne kontoen får ingen funksjoner og kan bare logge inn.',
+          impliedBy: 'Inkludert av {{name}}',
+          grantCount_one: '{{count}} tillatelse',
+          grantCount: '{{count}} tillatelser',
+          adminAll: 'Administratorer har alle tillatelser',
+          catalogFailed: 'Tillatelseslisten kunne ikke lastes. Lukk dialogen og prøv igjen.'
         }
       }
     },

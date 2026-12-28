@@ -63,6 +63,17 @@ const cz = {
         verifyBtn: 'Ověřte'
       }
     },
+    desktop: {
+      readOnly: 'Pouze prohlížení',
+      readOnlyTip:
+        'Tento účet nemůže odesílat vstup z klávesnice a myši do cílového počítače, proto konzole pouze zobrazuje obrazovku.'
+    },
+    noConsole: {
+      title: 'Tento účet nemá přístup ke konzoli',
+      description:
+        'Byla mu udělena jiná oprávnění. Otevřete některou ze stránek, které může používat, nebo požádejte administrátora o přístup ke konzoli.',
+      nothing: 'Tento účet zatím nemá žádná oprávnění. Požádejte administrátora o jejich udělení.'
+    },
     screen: {
       scale: 'Měřítko',
       title: 'Obrazovka',
@@ -219,6 +230,11 @@ const cz = {
       }
     },
     storage: {
+      cards: {
+        mount: 'Připojení disku',
+        share: 'Sdílení souborů'
+      },
+      close: 'Zavřít',
       title: 'Obrázky a sdílení souborů',
       empty:
         'Zatím žádné obrazy. Nahrajte ISO nebo IMG, nebo zkopírujte obraz na disk ze vzdáleného počítače.',
@@ -272,7 +288,9 @@ const cz = {
       enableDisk: {
         title: 'Zapnout virtuální disk?',
         desc: 'K připojení média je potřeba virtuální disk, který je nyní vypnutý. Zapnout ho? Klávesnice a myš vzdáleného počítače se na okamžik odpojí.',
-        menuHint: 'Virtuální disk je vypnutý. Zapněte ho v Nastavení - Zařízení.'
+        menuHint: 'Virtuální disk je vypnutý. Zapněte ho v Nastavení - Zařízení.',
+        askDevice:
+          'Virtuální disk je vypnutý. Nejprve jej musí zapnout účet s oprávněním pro zařízení.'
       },
       add: {
         title: 'Přidat médium',
@@ -289,7 +307,8 @@ const cz = {
         downloading: 'Stahování {{name}}',
         done: '{{name}} je připraven',
         checksumFailed: 'Obraz neodpovídá kontrolnímu součtu SHA-256.',
-        blocked: 'Vzdálený počítač disk používá',
+        blocked:
+          'Vzdálený počítač disk používá. Bezpečně vysuňte virtuální USB disk na vzdáleném počítači a potom vypněte přepínač Virtuální disk v Nastavení > Zařízení.',
         copyHint:
           'Obraz můžete také zkopírovat do datového oddílu přes SCP nebo ze vzdáleného počítače.'
       },
@@ -312,17 +331,32 @@ const cz = {
           size: 'Velikost',
           type: 'Typ',
           asc: 'Vzestupně',
-          desc: 'Sestupně'
+          desc: 'Sestupně',
+          modified: 'Změněno'
         },
         upload: 'Nahrát soubor do média',
         deleteFolderTitle: 'Smazat složku',
         deleteFolderConfirm: 'Smazat složku {{name}} a celý její obsah? Tuto akci nelze vrátit.',
         uploading: 'Nahrávání…',
         uploadFailed: 'Nahrání se nezdařilo',
+        exists: '{{name}} už existuje',
         download: 'Stáhnout',
         delete: 'Smazat',
         deleteTitle: 'Smazat soubor',
-        deleteConfirm: 'Smazat {{name}} z média?'
+        deleteConfirm: 'Smazat {{name}} z média?',
+        folder: 'Složka',
+        itemCount: 'Počet položek: {{count}}',
+        up: 'O úroveň výš',
+        uploadButton: 'Nahrát',
+        uploadFolder: 'Nahrát složku',
+        newFolder: 'Nová složka',
+        newFolderPlaceholder: 'Název složky',
+        create: 'Vytvořit',
+        dropHint: 'Přetažením sem nahrajete soubory do této složky',
+        view: {
+          list: 'Seznam',
+          grid: 'Zobrazení ikon'
+        }
       },
       yes: 'Ano',
       no: 'Ne'
@@ -357,7 +391,28 @@ const cz = {
       flowControlHard: 'Hardwarové',
       dataBits: 'Datové bity',
       stopBits: 'Stop bity',
-      confirm: 'OK'
+      confirm: 'OK',
+      sessionUnavailable: 'Tato relace terminálu skončila nebo neexistuje',
+      sessionLimit: 'Byl dosažen limit relací terminálu',
+      sessionLimitHint: 'Před otevřením další zavřete existující relaci terminálu.',
+      newTerminal: 'Otevřít nový terminál',
+      selectSession: 'Vyberte relaci terminálu',
+      newSession: 'Nová relace',
+      noSessions: 'Žádné předchozí relace',
+      reuseHint: 'Opětovné použití připojené relace ji převezme z její stránky.',
+      takenOver: 'Tato relace terminálu byla otevřena na jiné stránce',
+      takenOverHint: 'Relaci lze používat vždy jen na jedné stránce.',
+      unresponsive: 'Terminál neodpovídá',
+      lastResponse: 'Terminál naposledy odpověděl v {{time}} (před {{seconds}} s)',
+      reconnect: 'Znovu připojit',
+      refreshPage: 'Obnovit stránku',
+      closedRemotely: 'Tato relace terminálu byla zavřena na stránce nastavení',
+      closedRemotelyHint: 'Relace byla vzdáleně zavřena. Pokračujte otevřením nového terminálu.',
+      sessionEnded: 'Relace terminálu skončila',
+      sessionEndedHint: 'Relace byla ukončena v zařízení. Pokračujte otevřením nového terminálu.',
+      remoteClosed: 'Odpojeno vzdáleným zařízením',
+      remoteClosedHint:
+        'Připojení bylo vzdáleně uzavřeno. Pokračujte opětovným připojením nebo otevřením nového terminálu.'
     },
     wol: {
       title: 'Wake-on-LAN',
@@ -389,6 +444,45 @@ const cz = {
       cancelBtn: 'Ne'
     },
     settings: {
+      terminal: {
+        sessionLimitHint: 'Nastavte maximální počet relací; 0 znamená bez omezení.',
+        sessionLimit: 'Limit relací terminálu',
+        maxSessions: 'Maximální počet relací',
+        sessionsUnit: 'relací',
+        saveSessionLimit: 'Uložit',
+        sessionLimitSaved: 'Limit relací terminálu byl uložen',
+        title: 'Terminál',
+        description:
+          'Spravujte webové terminály otevřené z libovolné stránky nebo prohlížeče. Zavřením relace se její stránka terminálu okamžitě odpojí.',
+        refresh: 'Obnovit',
+        empty: 'Momentálně není otevřena žádná relace terminálu',
+        shell: 'Terminál NanoKVM',
+        serial: 'Sériový terminál',
+        serialParams: '{{port}} @ {{baud}}',
+        close: 'Zavřít',
+        closeTitle: 'Zavřít tento terminál?',
+        closeDesc: 'Stránka terminálu bude okamžitě odpojena.',
+        closeOk: 'Zavřít',
+        closeCancel: 'Zrušit',
+        failed: 'Operace se nezdařila',
+        startedAt: 'Relace zahájena {{time}} (před {{duration}})',
+        elapsedSeconds: '{{seconds}} s',
+        elapsedMinutes: '{{minutes}} min',
+        elapsedHours: '{{hours}} h {{minutes}} min',
+        reconnect: 'Znovu připojit',
+        attached: 'Připojeno',
+        detached: 'Odpojeno',
+        reconnectTitle: 'Převzít tento terminál?',
+        reconnectDesc:
+          'Tato relace je připojena na jiné stránce. Opětovné připojení tuto stránku odpojí.',
+        reconnectOk: 'Znovu připojit',
+        reconnectCancel: 'Zrušit',
+        rename: 'Přejmenovat',
+        renameTitle: 'Přejmenovat terminál',
+        renamePlaceholder: 'Ponechte prázdné pro výchozí název',
+        renameOk: 'Uložit',
+        renameCancel: 'Zrušit'
+      },
       title: 'Nastavení',
       mcp: {
         title: 'Služba MCP',
@@ -530,7 +624,8 @@ const cz = {
         diskCancelMount:
           'Enabling the virtual disk cancels the mounted image and interrupts a running image download or upload. Continue?',
         diskBreakDownload: 'Enabling the virtual disk interrupts the image download. Continue?',
-        attention: 'Pozor'
+        attention: 'Pozor',
+        updateFailed: 'Aktualizace virtuálního zařízení se nezdařila'
       },
       network: {
         title: 'Síť',
@@ -689,7 +784,66 @@ const cz = {
           passwordUpdated: 'Heslo aktualizováno',
           loadFailed: 'Uživatele se nepodařilo načíst',
           saveFailed: 'Uživatele se nepodařilo uložit',
-          deleteFailed: 'Uživatele se nepodařilo smazat'
+          deleteFailed: 'Uživatele se nepodařilo smazat',
+          editPermissions: 'Oprávnění',
+          mcpLossTitle: 'Odebrat přístup MCP',
+          mcpLossDesc:
+            '{{name}} ztratí přístup MCP. API klíč MCP sdílí celé zařízení, takže jeho kopie funguje, dokud klíč znovu nevygenerujete. Nové vygenerování odpojí všechny MCP klienty, dokud nedostanou nový klíč.',
+          mcpLossRotate: 'Znovu vygenerovat API klíč MCP',
+          mcpLossKeep:
+            'Současný klíč zůstane platný a kdo má jeho kopii, může dál ovládat klávesnici a myš. Později jej můžete znovu vygenerovat v nastavení MCP.',
+          mcpKeyRotated: 'API klíč MCP byl znovu vygenerován. MCP klienti potřebují nový klíč.'
+        },
+        permissions: {
+          title: 'Oprávnění',
+          editTitle: 'Upravit oprávnění',
+          save: 'Uložit',
+          saved: 'Uloženo',
+          close: 'Zavřít',
+          groupConsole: 'Konzole',
+          groupTarget: 'Cílový počítač',
+          groupLibrary: 'Knihovna médií',
+          groupHost: 'Toto zařízení',
+          groupServices: 'Služby',
+          consoleView: 'Sledovat obrazovku',
+          consoleControl: 'Klávesnice a myš',
+          power: 'Napájení a probuzení',
+          mediumAttach: 'Připojit médium',
+          libraryRead: 'Procházet knihovnu',
+          libraryWrite: 'Spravovat knihovnu',
+          terminal: 'Terminál a skripty',
+          device: 'Nastavení zařízení',
+          network: 'Nastavení sítě',
+          update: 'Aktualizace systému',
+          mcp: 'Služba MCP',
+          tailscale: 'Tailscale',
+          ai: 'AI asistent',
+          effectConsoleView:
+            'Zobrazuje obrazovku cílového počítače a nastavuje režim videa, rozlišení, snímkovou frekvenci a kvalitu, které sdílí všichni diváci.',
+          effectConsoleControl: 'Posílá vstup z klávesnice a myši cílovému počítači.',
+          effectPower:
+            'Zapíná, vypíná a restartuje cílový počítač a spravuje seznam zařízení Wake-on-LAN.',
+          effectMediumAttach:
+            'Připojuje a odpojuje média na cílovém počítači a vyměňuje s ním soubory přes sdílený oddíl.',
+          effectLibraryRead: 'Vypisuje a stahuje obrazy a soubory v nich uložené.',
+          effectLibraryWrite: 'Nahrává, vytváří a maže obrazy a mění soubory v nich uložené.',
+          effectTerminal: 'Poskytuje root shell na tomto zařízení, bez webového sezení mezi tím.',
+          effectDevice:
+            'Umožňuje zapnout SSH (také root), restartovat zařízení, předat surový datový oddíl cílovému počítači a měnit nastavení OLED, HDMI, mDNS, paměti a swapu.',
+          effectNetwork: 'Mění Wi-Fi, DNS a TLS, což může toto zařízení odpojit od sítě.',
+          effectUpdate: 'Instaluje firmware a balíčky aplikací.',
+          effectMcp:
+            'Vydává API klíč platný pro celé zařízení, který ovládá klávesnici, myš a snímky obrazovky mimo webové sezení; kopie funguje i po odebrání oprávnění, pokud klíč znovu nevygenerujete, což se nabízí při odebrání oprávnění.',
+          effectTailscale: 'Připojuje toto zařízení do VPN sítě.',
+          effectAi:
+            'Ovládá zařízení přes lokální rozhraní, které ostatní oprávnění neomezují, takže jde prakticky o plnou kontrolu nad zařízením.',
+          fullControlWarning: 'Tato oprávnění představují plnou kontrolu nad zařízením:',
+          emptyWarning: 'Tento účet nebude mít žádné funkce a bude se moci jen přihlásit.',
+          impliedBy: 'Zahrnuto díky {{name}}',
+          grantCount_one: '{{count}} oprávnění',
+          grantCount: '{{count}} oprávnění',
+          adminAll: 'Administrátoři mají všechna oprávnění',
+          catalogFailed: 'Seznam oprávnění se nepodařilo načíst. Zavřete dialog a zkuste to znovu.'
         }
       }
     },

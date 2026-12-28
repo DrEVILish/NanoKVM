@@ -62,6 +62,17 @@ const ja = {
         verifyBtn: '確認する'
       }
     },
+    desktop: {
+      readOnly: '閲覧のみ',
+      readOnlyTip:
+        'このアカウントは対象マシンへキーボードやマウスの入力を行えないため、コンソールは画面の表示のみになります。'
+    },
+    noConsole: {
+      title: 'このアカウントにはコンソール権限がありません',
+      description:
+        '他の機能が付与されています。利用できるページを開くか、管理者にコンソール権限を依頼してください。',
+      nothing: 'このアカウントにはまだ権限がありません。管理者に付与を依頼してください。'
+    },
     screen: {
       scale: '倍率',
       title: '画面',
@@ -219,6 +230,11 @@ const ja = {
       }
     },
     storage: {
+      cards: {
+        mount: 'ディスクマウント',
+        share: 'ファイル共有'
+      },
+      close: '閉じる',
       title: 'イメージとファイル共有',
       empty:
         'イメージはまだありません。ISO または IMG をアップロードするか、ターゲットマシンからディスクにコピーしてください。',
@@ -272,7 +288,9 @@ const ja = {
       enableDisk: {
         title: '仮想ディスクを有効にしますか？',
         desc: 'メディアをマウントするには仮想ディスクが必要ですが、現在は無効です。今すぐ有効にしますか？ターゲットマシンのキーボードとマウスが一時的に切断されます。',
-        menuHint: '仮想ディスクは無効です。設定 - デバイスで有効にしてください。'
+        menuHint: '仮想ディスクは無効です。設定 - デバイスで有効にしてください。',
+        askDevice:
+          '仮想ディスクは無効になっています。デバイス権限を持つアカウントで先に有効にしてください。'
       },
       add: {
         title: 'メディアを追加',
@@ -289,7 +307,8 @@ const ja = {
         downloading: '{{name}} をダウンロード中',
         done: '{{name}} の準備ができました',
         checksumFailed: 'イメージが SHA-256 チェックサムと一致しません。',
-        blocked: 'ターゲットマシンがディスクを使用しています',
+        blocked:
+          'ターゲットマシンがディスクを使用しています。ターゲットマシンで仮想 USB ドライブを安全に取り出してから、設定 > デバイスで仮想ディスクのスイッチをオフにしてください。',
         copyHint:
           'イメージは SCP でデータパーティションにコピーするか、ターゲットマシンから直接コピーすることもできます。'
       },
@@ -312,7 +331,8 @@ const ja = {
           size: 'サイズ',
           type: '種類',
           asc: '昇順',
-          desc: '降順'
+          desc: '降順',
+          modified: '更新日時'
         },
         upload: 'メディアにファイルをアップロード',
         deleteFolderTitle: 'フォルダーを削除',
@@ -320,10 +340,24 @@ const ja = {
           'フォルダー {{name}} とその中身をすべて削除しますか？この操作は元に戻せません。',
         uploading: 'アップロード中…',
         uploadFailed: 'アップロードに失敗しました',
+        exists: '{{name}} は既に存在します',
         download: 'ダウンロード',
         delete: '削除',
         deleteTitle: 'ファイルを削除',
-        deleteConfirm: '{{name}} をメディアから削除しますか？'
+        deleteConfirm: '{{name}} をメディアから削除しますか？',
+        folder: 'フォルダー',
+        itemCount: '{{count}} 項目',
+        up: '親フォルダーへ移動',
+        uploadButton: 'アップロード',
+        uploadFolder: 'フォルダーをアップロード',
+        newFolder: '新しいフォルダー',
+        newFolderPlaceholder: 'フォルダー名',
+        create: '作成',
+        dropHint: 'ここにファイルをドロップして、このフォルダーにアップロード',
+        view: {
+          list: 'リスト表示',
+          grid: 'アイコン表示'
+        }
       },
       yes: 'はい',
       no: 'いいえ'
@@ -358,7 +392,30 @@ const ja = {
       flowControlHard: 'ハードウェア',
       dataBits: 'データビット',
       stopBits: 'ストップビット',
-      confirm: 'OK'
+      confirm: 'OK',
+      sessionUnavailable: 'このターミナルセッションは終了したか、存在しません',
+      sessionLimit: 'ターミナルセッション数の上限に達しました',
+      sessionLimitHint: '別のターミナルを開く前に、既存のターミナルセッションを閉じてください。',
+      newTerminal: '新しいターミナルを開く',
+      selectSession: 'ターミナルセッションを選択',
+      newSession: '新しいセッション',
+      noSessions: '以前のセッションはありません',
+      reuseHint: '接続中のセッションを再利用すると、そのページから引き継ぎます。',
+      takenOver: 'このターミナルセッションは別のページで開かれています',
+      takenOverHint: 'セッションは一度に 1 つのページでのみ使用できます。',
+      unresponsive: 'ターミナルが応答していません',
+      lastResponse: 'ターミナルの最終応答: {{time}}（{{seconds}} 秒前）',
+      reconnect: '再接続',
+      refreshPage: 'ページを更新',
+      closedRemotely: 'このターミナルセッションは設定ページから閉じられました',
+      closedRemotelyHint:
+        'セッションはリモートで閉じられました。続行するには新しいターミナルを開いてください。',
+      sessionEnded: 'ターミナルセッションが終了しました',
+      sessionEndedHint:
+        'セッションはデバイス上で終了しました。続行するには新しいターミナルを開いてください。',
+      remoteClosed: 'リモートデバイスによって切断されました',
+      remoteClosedHint:
+        '接続はリモートで閉じられました。続行するには再接続するか、新しいターミナルを開いてください。'
     },
     wol: {
       title: 'Wake-on-LAN',
@@ -390,6 +447,45 @@ const ja = {
       cancelBtn: 'いいえ'
     },
     settings: {
+      terminal: {
+        sessionLimitHint: 'セッションの最大数を設定します。0 は無制限です。',
+        sessionLimit: 'ターミナルセッション数の上限',
+        maxSessions: 'セッションの最大数',
+        sessionsUnit: 'セッション',
+        saveSessionLimit: '保存',
+        sessionLimitSaved: 'ターミナルセッション数の上限を保存しました',
+        title: 'ターミナル',
+        description:
+          '任意のページまたはブラウザーから開いた Web ターミナルを管理します。セッションを閉じると、そのターミナルページはすぐに切断されます。',
+        refresh: '更新',
+        empty: '現在開いているターミナルセッションはありません',
+        shell: 'NanoKVM ターミナル',
+        serial: 'シリアルターミナル',
+        serialParams: '{{port}} @ {{baud}}',
+        close: '閉じる',
+        closeTitle: 'このターミナルを閉じますか？',
+        closeDesc: 'ターミナルページはすぐに切断されます。',
+        closeOk: '閉じる',
+        closeCancel: 'キャンセル',
+        failed: '操作に失敗しました',
+        startedAt: 'セッション開始: {{time}}（{{duration}} 前）',
+        elapsedSeconds: '{{seconds}} 秒',
+        elapsedMinutes: '{{minutes}} 分',
+        elapsedHours: '{{hours}} 時間 {{minutes}} 分',
+        reconnect: '再接続',
+        attached: '接続中',
+        detached: '切断済み',
+        reconnectTitle: 'このターミナルを引き継ぎますか？',
+        reconnectDesc:
+          'このセッションは別のページで接続されています。再接続すると、そのページは切断されます。',
+        reconnectOk: '再接続',
+        reconnectCancel: 'キャンセル',
+        rename: '名前を変更',
+        renameTitle: 'ターミナルの名前を変更',
+        renamePlaceholder: '既定の名前を使用するには空欄のままにします',
+        renameOk: '保存',
+        renameCancel: 'キャンセル'
+      },
       title: '設定',
       mcp: {
         title: 'MCP サービス',
@@ -534,7 +630,8 @@ const ja = {
           '仮想ディスクを有効にすると、マウント中のイメージは解除され、進行中のイメージのダウンロード/アップロードも中断されます。続行しますか？',
         diskBreakDownload:
           '仮想ディスクを有効にすると、イメージのダウンロードが中断されます。続行しますか？',
-        attention: '注意'
+        attention: '注意',
+        updateFailed: '仮想デバイスの更新に失敗しました'
       },
       network: {
         title: 'ネットワーク',
@@ -695,7 +792,68 @@ const ja = {
           passwordUpdated: 'パスワードを更新しました',
           loadFailed: 'ユーザーを読み込めませんでした',
           saveFailed: 'ユーザーを保存できませんでした',
-          deleteFailed: 'ユーザーを削除できませんでした'
+          deleteFailed: 'ユーザーを削除できませんでした',
+          editPermissions: '権限',
+          mcpLossTitle: 'MCP アクセスを取り消す',
+          mcpLossDesc:
+            '{{name}} は MCP へのアクセス権を失います。MCP API キーはデバイス全体で共有されるため、コピーされたキーは再生成するまで有効です。再生成すると、新しいキーを設定するまですべての MCP クライアントが切断されます。',
+          mcpLossRotate: 'MCP API キーを再生成する',
+          mcpLossKeep:
+            '現在のキーは引き続き有効で、コピーを持つ人はキーボードとマウスを操作できます。後で MCP 設定から再生成できます。',
+          mcpKeyRotated: 'MCP API キーを再生成しました。MCP クライアントには新しいキーが必要です。'
+        },
+        permissions: {
+          title: '権限',
+          editTitle: '権限を編集',
+          save: '保存',
+          saved: '保存しました',
+          close: '閉じる',
+          groupConsole: 'コンソール',
+          groupTarget: 'ターゲットマシン',
+          groupLibrary: 'メディアライブラリ',
+          groupHost: 'このデバイス',
+          groupServices: 'サービス',
+          consoleView: '画面を表示',
+          consoleControl: 'キーボードとマウス',
+          power: '電源とウェイク',
+          mediumAttach: 'メディアを接続',
+          libraryRead: 'ライブラリを閲覧',
+          libraryWrite: 'ライブラリを管理',
+          terminal: 'ターミナルとスクリプト',
+          device: 'デバイス設定',
+          network: 'ネットワーク設定',
+          update: 'システムアップデート',
+          mcp: 'MCP サービス',
+          tailscale: 'Tailscale',
+          ai: 'AI アシスタント',
+          effectConsoleView:
+            'ターゲットの画面を表示し、すべての視聴者が共有するビデオモード、解像度、フレームレート、画質を設定します。',
+          effectConsoleControl: 'キーボードとマウスの入力をターゲットマシンに送信します。',
+          effectPower:
+            'ターゲットマシンの電源投入、電源切断、リセットを行い、Wake-on-LAN のデバイス一覧を管理します。',
+          effectMediumAttach:
+            'メディアをターゲットマシンにマウント・取り出し、共有パーティション経由でファイルを交換します。',
+          effectLibraryRead: 'イメージとその中のファイルを一覧表示・ダウンロードします。',
+          effectLibraryWrite:
+            'イメージのアップロード・作成・削除と、イメージ内のファイルの変更を行います。',
+          effectTerminal: 'Web セッションを介さずに、このデバイスで root シェルを提供します。',
+          effectDevice:
+            'SSH の有効化（これも root 相当）、デバイスの再起動、生のデータパーティションをターゲットマシンへ公開、OLED・HDMI・mDNS・メモリ・スワップの設定変更ができます。',
+          effectNetwork:
+            'Wi-Fi、DNS、TLS を変更します。このデバイスがネットワークから切断される可能性があります。',
+          effectUpdate: 'ファームウェアとアプリケーションパッケージをインストールします。',
+          effectMcp:
+            'デバイス全体で有効な API キーを発行し、Web セッション外からキーボード・マウス・スクリーンショットを操作できます。この権限を取り消しても、コピーされたキーは再生成しない限り有効です（権限の削除時に再生成するか確認します）。',
+          effectTailscale: 'このデバイスを VPN メッシュに参加させます。',
+          effectAi:
+            '他の権限に制限されないローカルインターフェース経由でデバイスを操作するため、実質的にデバイスの完全な制御権になります。',
+          fullControlWarning: 'これらの権限はデバイスの完全な制御権に相当します:',
+          emptyWarning: 'このアカウントは機能を一切持たず、ログインのみ可能になります。',
+          impliedBy: '{{name}} に含まれます',
+          grantCount_one: '{{count}} 件の権限',
+          grantCount: '{{count}} 件の権限',
+          adminAll: '管理者はすべての権限を持ちます',
+          catalogFailed: '権限一覧を読み込めませんでした。ダイアログを閉じて再試行してください。'
         }
       }
     },

@@ -8,6 +8,7 @@
 #   kvmapp/kvm_system/kvm_system    kvm_system daemon
 #   kvmapp/server/dl_lib/           video libraries, including a fresh libkvm.so
 #   server/NanoKVM-Server           Go server (BoringCrypto, RPATH $ORIGIN/dl_lib)
+#   tools/nanokvm_update_edid/nanokvm_update_edid  managed EDID maintenance
 
 set -euo pipefail
 
@@ -34,7 +35,7 @@ done
 # Check the toolchain up front. builder-image reuses any existing image, so an
 # image built before a tooling change silently lacks it - and without this the
 # SDK build would run for minutes before server/build.sh failed at the end.
-for tool in go riscv64-unknown-linux-musl-gcc patchelf; do
+for tool in go riscv64-unknown-linux-musl-gcc riscv64-unknown-linux-musl-g++ make patchelf; do
     if ! command -v "$tool" >/dev/null 2>&1; then
         echo "[ERROR] '$tool' is missing from the builder image" >&2
         echo "        the image is out of date; rebuild it with: make rebuild-image" >&2
@@ -55,13 +56,8 @@ fi
 # shellcheck disable=SC1091
 . "$MAIXCDK_PATH/bin/activate"
 
-echo "::group::support: sync MaixCDK components"
+# Each support build synchronizes the repository components before compiling.
 cd "$NANOKVM_PATH/support/sg2002"
-# The image bakes support/sg2002/additional/ into MaixCDK's components at image
-# build time, and ./build only re-copies them when components/kvm is missing.
-# Refresh unconditionally so a cached image never yields stale libraries.
-./build update_lib
-echo "::endgroup::"
 
 echo "::group::support: build kvm_system"
 ./build kvm_system
@@ -75,7 +71,13 @@ echo "::endgroup::"
 
 echo "::group::server: cross-compile NanoKVM-Server"
 cd "$NANOKVM_PATH/server"
-./build.sh
+# cgo's cache does not track changes to external .so files at the same path.
+./build.sh -a -tags=kvm_staged
+echo "::endgroup::"
+
+# Compile the helper from the same tree as the init scripts it coordinates.
+echo "::group::tools: cross-compile EDID maintenance helper"
+make -C "$NANOKVM_PATH/tools/nanokvm_update_edid" CROSS_COMPILE=riscv64-unknown-linux-musl-
 echo "::endgroup::"
 
 # support/sg2002/build reports "Build Error!" without a non-zero exit status for
@@ -85,7 +87,9 @@ missing=0
 for artifact in \
     "$NANOKVM_PATH/kvmapp/kvm_system/kvm_system" \
     "$NANOKVM_PATH/kvmapp/server/dl_lib/libkvm.so" \
-    "$NANOKVM_PATH/server/NanoKVM-Server"
+    "$NANOKVM_PATH/kvmapp/server/dl_lib/libkvm_mmf.so" \
+    "$NANOKVM_PATH/server/NanoKVM-Server" \
+    "$NANOKVM_PATH/tools/nanokvm_update_edid/nanokvm_update_edid"
 do
     if [ -f "$artifact" ]; then
         echo "  ok      ${artifact#$NANOKVM_PATH/}"
@@ -100,11 +104,8 @@ if [ "$missing" -ne 0 ]; then
     exit 1
 fi
 
-# NanoKVM-Server is cgo-linked against the tracked server/dl_lib/libkvm.so
-# (server/common/kvm_vision.go: -L../dl_lib -lkvm), but the package ships the
-# freshly built one from kvm_vision. Those are different files, so confirm the
-# shipped library still exports every symbol the binary actually imports from
-# it. Without this a dropped symbol only shows up as a crash on a real device.
+# Confirm the shipped video libraries provide every KVM symbol imported by
+# the server, including the frame ownership API.
 echo "[INFO] verifying shipped libkvm.so satisfies NanoKVM-Server"
 if ! command -v readelf >/dev/null 2>&1; then
     echo "[WARN] readelf unavailable, skipping ABI check"
@@ -120,13 +121,10 @@ else
             | sed 's/@.*//' | LC_ALL=C sort -u
     }
 
-    linked_lib="$NANOKVM_PATH/server/dl_lib/libkvm.so"
     shipped_lib="$NANOKVM_PATH/kvmapp/server/dl_lib/libkvm.so"
     server_bin="$NANOKVM_PATH/server/NanoKVM-Server"
 
-    # Symbols the binary imports that the link-time library provides, i.e. the
-    # ones libkvm.so is actually responsible for at runtime.
-    needed=$(comm -12 <(imported "$server_bin") <(exported "$linked_lib"))
+    needed=$(imported "$server_bin" | awk '/^(kvmv_|free_kvmv_data$|free_all_kvmv_data$|set_h264_gop$|set_frame_detact$|set_venc_auto_recyc$)/')
 
     if [ -z "$needed" ]; then
         echo "[WARN] no libkvm symbols resolved; skipping ABI check"

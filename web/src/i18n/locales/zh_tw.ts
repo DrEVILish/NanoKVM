@@ -59,6 +59,16 @@ const zh_tw = {
         verifyBtn: '驗證'
       }
     },
+    desktop: {
+      readOnly: '唯讀',
+      readOnlyTip:
+        '此帳號沒有鍵盤與滑鼠操作權限，無法向目標機發送鍵盤與滑鼠事件，主控台僅顯示畫面。'
+    },
+    noConsole: {
+      title: '此帳戶沒有控制台權限',
+      description: '此帳戶被授予了其他功能。可以開啟下方可用頁面，或聯絡管理員授予控制台權限。',
+      nothing: '此帳戶還沒有任何功能權限，請聯絡管理員授予。'
+    },
     screen: {
       scale: '缩放',
       title: '螢幕',
@@ -210,6 +220,11 @@ const zh_tw = {
       }
     },
     storage: {
+      cards: {
+        mount: '磁碟掛載',
+        share: '檔案分享'
+      },
+      close: '關閉',
       title: '映像檔掛載 / 檔案共享',
       empty: '還沒有映像檔。可以上傳 ISO/IMG，也可以讓受控裝置拷到這張磁碟上。',
       notAttached: '尚未裝載任何媒體',
@@ -261,7 +276,8 @@ const zh_tw = {
       enableDisk: {
         title: '啟用虛擬隨身碟？',
         desc: '裝載媒體需要虛擬隨身碟，目前它是關閉的。現在啟用？受控裝置的鍵盤與滑鼠會短暫中斷。',
-        menuHint: '虛擬隨身碟未啟用，請到 設定 - 設備 開啟。'
+        menuHint: '虛擬隨身碟未啟用，請到 設定 - 設備 開啟。',
+        askDevice: '虛擬磁碟目前已關閉，需要擁有「設備設定」權限的帳號先將其開啟。'
       },
       add: {
         title: '新增媒體',
@@ -278,7 +294,8 @@ const zh_tw = {
         downloading: '正在下載 {{name}}',
         done: '{{name}} 已就緒',
         checksumFailed: '映像檔與 SHA-256 校驗值不符。',
-        blocked: '受控裝置正在使用這張磁碟',
+        blocked:
+          '受控裝置正在使用這張磁碟。請先在受控裝置上安全退出虛擬隨身碟，再到設定 > 設備關閉虛擬隨身碟開關。',
         copyHint: '也可以透過 SCP 把映像檔放進資料分割區，或在受控裝置上直接複製。'
       },
       files: {
@@ -297,17 +314,32 @@ const zh_tw = {
           size: '大小',
           type: '類型',
           asc: '升冪',
-          desc: '降冪'
+          desc: '降冪',
+          modified: '修改時間'
         },
         upload: '上傳檔案到媒體',
         deleteFolderTitle: '刪除資料夾',
         deleteFolderConfirm: '刪除資料夾 {{name}} 及其中的所有內容？此操作無法復原。',
         uploading: '正在上傳…',
         uploadFailed: '上傳失敗',
+        exists: '{{name}} 已存在',
         download: '下載',
         delete: '刪除',
         deleteTitle: '刪除檔案',
-        deleteConfirm: '確定從媒體中刪除 {{name}}？'
+        deleteConfirm: '確定從媒體中刪除 {{name}}？',
+        folder: '資料夾',
+        itemCount: '{{count}} 個項目',
+        up: '回到上一層',
+        uploadButton: '上傳檔案',
+        uploadFolder: '上傳資料夾',
+        newFolder: '新增資料夾',
+        newFolderPlaceholder: '資料夾名稱',
+        create: '建立',
+        dropHint: '拖曳檔案到此處即可上傳到目前資料夾',
+        view: {
+          list: '清單檢視',
+          grid: '圖示檢視'
+        }
       },
       yes: '確定',
       no: '取消'
@@ -342,7 +374,27 @@ const zh_tw = {
       flowControlHard: '硬體',
       dataBits: '資料位元',
       stopBits: '停止位元',
-      confirm: '確定'
+      confirm: '確定',
+      sessionUnavailable: '此終端機工作階段已結束或不存在',
+      newTerminal: '開啟新終端機',
+      selectSession: '選擇終端機工作階段',
+      newSession: '新增工作階段',
+      noSessions: '目前沒有歷史工作階段',
+      reuseHint: '重複使用已連線的工作階段會接管原頁面。',
+      takenOver: '此終端機工作階段已在其他頁面開啟',
+      takenOverHint: '同一工作階段同時只能在一個頁面使用。',
+      unresponsive: '終端機未回應',
+      lastResponse: '終端機上一次回應於 {{time}}（{{seconds}}秒前）',
+      reconnect: '重新連線',
+      refreshPage: '重新整理頁面',
+      closedRemotely: '此終端機工作階段已在設定中關閉',
+      closedRemotelyHint: '工作階段已被遠端關閉，如需繼續使用請開啟新終端機。',
+      sessionEnded: '終端機工作階段已結束',
+      sessionEndedHint: '工作階段已在裝置端結束，如需繼續使用請開啟新終端機。',
+      remoteClosed: '遠端已主動中斷連線',
+      remoteClosedHint: '連線已被遠端中斷，如需繼續使用請重新連線或開啟新終端機。',
+      sessionLimit: '終端機工作階段數量已達上限',
+      sessionLimitHint: '請先關閉一個現有終端機工作階段，再開啟新的終端機。'
     },
     wol: {
       title: 'Wake-on-LAN',
@@ -391,6 +443,44 @@ const zh_tw = {
         copyFailed: '複製失敗，請手動複製。',
         okBtn: '確認',
         cancelBtn: '取消'
+      },
+      terminal: {
+        title: '終端機',
+        description:
+          '管理從任意頁面或瀏覽器開啟的 Web 終端機。關閉工作階段會立即中斷對應的終端機頁面。',
+        refresh: '重新整理',
+        empty: '目前沒有開啟的終端機工作階段',
+        shell: 'NanoKVM 終端機',
+        serial: '序列埠終端機',
+        serialParams: '{{port}} @ {{baud}}',
+        close: '關閉',
+        closeTitle: '關閉此終端機？',
+        closeDesc: '對應的終端機頁面會立即中斷連線。',
+        closeOk: '關閉',
+        closeCancel: '取消',
+        failed: '操作失敗',
+        startedAt: '工作階段建立於 {{time}}（{{duration}}前）',
+        elapsedSeconds: '{{seconds}} 秒',
+        elapsedMinutes: '{{minutes}} 分鐘',
+        elapsedHours: '{{hours}} 小時 {{minutes}} 分鐘',
+        reconnect: '重新連線',
+        attached: '已連線',
+        detached: '已中斷',
+        reconnectTitle: '接管此終端機？',
+        reconnectDesc: '此工作階段正在其他頁面連線，重新連線會中斷原頁面。',
+        reconnectOk: '重新連線',
+        reconnectCancel: '取消',
+        rename: '重新命名',
+        renameTitle: '重新命名終端機',
+        renamePlaceholder: '留空使用預設名稱',
+        renameOk: '儲存',
+        renameCancel: '取消',
+        sessionLimitHint: '設定最大工作階段數量，0 表示不限制工作階段數量。',
+        sessionLimit: '終端機工作階段數量限制',
+        maxSessions: '最大工作階段數量',
+        sessionsUnit: '個',
+        saveSessionLimit: '儲存',
+        sessionLimitSaved: '已儲存終端機工作階段數量設定'
       },
       about: {
         title: '關於 NanoKVM',
@@ -512,7 +602,8 @@ const zh_tw = {
         diskCancelMount:
           '開啟虛擬隨身碟會取消目前掛載的映像檔，並中斷正在進行的映像檔下載或上傳，是否繼續？',
         diskBreakDownload: '開啟虛擬隨身碟會中斷映像檔下載功能，是否繼續？',
-        attention: '注意'
+        attention: '注意',
+        updateFailed: '虛擬裝置更新失敗'
       },
       network: {
         title: '網路',
@@ -668,7 +759,63 @@ const zh_tw = {
           passwordUpdated: '密碼已更新',
           loadFailed: '載入使用者失敗',
           saveFailed: '儲存使用者失敗',
-          deleteFailed: '刪除使用者失敗'
+          deleteFailed: '刪除使用者失敗',
+          editPermissions: '權限',
+          mcpLossTitle: '撤銷 MCP 存取',
+          mcpLossDesc:
+            '{{name}} 將失去 MCP 存取權限。MCP API Key 由整台裝置共用，已複製出去的 Key 在重新產生前仍然有效。重新產生會中斷所有 MCP 用戶端，直到它們改用新 Key。',
+          mcpLossRotate: '重新產生 MCP API Key',
+          mcpLossKeep:
+            '目前的 Key 將繼續有效，持有副本的人仍可控制鍵盤和滑鼠。之後可在 MCP 設定中重新產生。',
+          mcpKeyRotated: 'MCP API Key 已重新產生，MCP 用戶端需改用新 Key。'
+        },
+        permissions: {
+          title: '功能權限',
+          editTitle: '編輯權限',
+          save: '儲存',
+          saved: '已儲存',
+          close: '關閉',
+          groupConsole: '控制台',
+          groupTarget: '被控機',
+          groupLibrary: '媒體庫',
+          groupHost: '本裝置',
+          groupServices: '服務',
+          consoleView: '觀看畫面',
+          consoleControl: '鍵鼠操作',
+          power: '電源與喚醒',
+          mediumAttach: '掛載與交換媒體',
+          libraryRead: '瀏覽媒體庫',
+          libraryWrite: '管理媒體庫',
+          terminal: '終端機與腳本',
+          device: '裝置設定',
+          network: '網路設定',
+          update: '系統更新',
+          mcp: 'MCP 服務',
+          tailscale: 'Tailscale',
+          ai: 'AI 助手',
+          effectConsoleView:
+            '顯示被控機畫面，並設定所有觀看者共用的視訊模式、解析度、影格率與畫質。',
+          effectConsoleControl: '向被控機發送鍵盤與滑鼠事件。',
+          effectPower: '對被控機開機、關機、重新啟動，並管理網路喚醒裝置清單。',
+          effectMediumAttach: '把媒體掛載到被控機或退出，並透過共享分割區與被控機交換檔案。',
+          effectLibraryRead: '列出並下載映像檔及映像檔內的檔案。',
+          effectLibraryWrite: '上傳、建立、刪除映像檔，並修改映像檔內的檔案。',
+          effectTerminal: '在本裝置上取得 root shell，無需經過 Web 工作階段。',
+          effectDevice:
+            '可啟用 SSH（同樣是 root）、重新啟動裝置、把原始資料分割區交給被控機，並修改 OLED、HDMI、mDNS、記憶體與置換空間設定。',
+          effectNetwork: '修改 Wi-Fi、DNS 與 TLS，可能使本裝置離線。',
+          effectUpdate: '安裝韌體與應用程式更新包。',
+          effectMcp:
+            '下發裝置級 API Key，可在 Web 工作階段之外控制鍵鼠並取得截圖；撤銷此權限後，已複製的 Key 仍有效，除非重新產生（移除權限時會詢問是否重新產生）。',
+          effectTailscale: '把本裝置加入 VPN 網路。',
+          effectAi: '透過不受其他權限限制的本機介面操作裝置，因此相當於完整的裝置控制權。',
+          fullControlWarning: '下列權限等同於完整的裝置控制權：',
+          emptyWarning: '此帳戶將不具備任何功能，只能登入。',
+          impliedBy: '由「{{name}}」自動包含',
+          grantCount_one: '{{count}} 項權限',
+          grantCount: '{{count}} 項權限',
+          adminAll: '管理員擁有全部權限',
+          catalogFailed: '權限清單載入失敗，請關閉後重試。'
         }
       }
     },

@@ -63,6 +63,17 @@ const tr = {
         verifyBtn: 'Doğrula'
       }
     },
+    desktop: {
+      readOnly: 'Yalnızca izleme',
+      readOnlyTip:
+        'Bu hesap hedef makineye klavye veya fare girişi gönderemez; bu nedenle konsol yalnızca ekranı gösterir.'
+    },
+    noConsole: {
+      title: 'Bu hesabın konsol erişimi yok',
+      description:
+        'Hesaba başka yetkiler verilmiş. Kullanabileceği sayfalardan birini açın veya bir yöneticiden konsol erişimi isteyin.',
+      nothing: 'Bu hesabın henüz hiçbir izni yok. Bir yöneticiden izin vermesini isteyin.'
+    },
     screen: {
       scale: 'Ölçek',
       title: 'Ekran',
@@ -218,6 +229,11 @@ const tr = {
       }
     },
     storage: {
+      cards: {
+        mount: 'Disk bağlama',
+        share: 'Dosya paylaşımı'
+      },
+      close: 'Kapat',
       title: 'Disk imajları ve dosya paylaşımı',
       empty:
         'Henüz imaj yok. Bir ISO veya IMG yükleyin ya da hedef makineden diske bir tane kopyalayın.',
@@ -271,7 +287,9 @@ const tr = {
       enableDisk: {
         title: 'Sanal disk etkinleştirilsin mi?',
         desc: 'Bir ortamı bağlamak için şu anda kapalı olan sanal disk gerekir. Şimdi etkinleştirilsin mi? Hedef makinenin klavyesi ve faresinin bağlantısı bir an kesilir.',
-        menuHint: 'Sanal disk devre dışı. Ayarlar - Aygıt bölümünden etkinleştirin.'
+        menuHint: 'Sanal disk devre dışı. Ayarlar - Aygıt bölümünden etkinleştirin.',
+        askDevice:
+          'Sanal disk kapalı. Önce cihaz iznine sahip bir hesabın etkinleştirmesi gerekiyor.'
       },
       add: {
         title: 'Ortam ekle',
@@ -288,7 +306,8 @@ const tr = {
         downloading: '{{name}} indiriliyor',
         done: '{{name}} hazır',
         checksumFailed: 'İmaj, SHA-256 sağlama toplamıyla eşleşmiyor.',
-        blocked: 'Hedef makine diski kullanıyor',
+        blocked:
+          'Hedef makine bu diski kullanıyor. Hedef makinede sanal USB sürücüsünü güvenli şekilde çıkarın, ardından Ayarlar > Aygıt bölümünden Sanal Disk anahtarını kapatın.',
         copyHint: 'İmajı SCP ile veri bölümüne ya da hedef makineden doğrudan kopyalayabilirsiniz.'
       },
       files: {
@@ -309,7 +328,8 @@ const tr = {
           size: 'Boyut',
           type: 'Tür',
           asc: 'Artan',
-          desc: 'Azalan'
+          desc: 'Azalan',
+          modified: 'Değiştirilme'
         },
         upload: 'Ortama dosya yükle',
         deleteFolderTitle: 'Klasörü sil',
@@ -317,10 +337,24 @@ const tr = {
           '{{name}} klasörü ve içindeki her şey silinsin mi? Bu işlem geri alınamaz.',
         uploading: 'Yükleniyor…',
         uploadFailed: 'Yükleme başarısız oldu',
+        exists: '{{name}} zaten var',
         download: 'İndir',
         delete: 'Sil',
         deleteTitle: 'Dosyayı sil',
-        deleteConfirm: '{{name}} ortamdan silinsin mi?'
+        deleteConfirm: '{{name}} ortamdan silinsin mi?',
+        folder: 'Klasör',
+        itemCount: '{{count}} öğe',
+        up: 'Bir üst dizine çık',
+        uploadButton: 'Dosya yükle',
+        uploadFolder: 'Klasör yükle',
+        newFolder: 'Yeni klasör',
+        newFolderPlaceholder: 'Klasör adı',
+        create: 'Oluştur',
+        dropHint: 'Dosyaları geçerli klasöre yüklemek için buraya sürükleyin',
+        view: {
+          list: 'Liste görünümü',
+          grid: 'Izgara görünümü'
+        }
       },
       yes: 'Evet',
       no: 'Hayır'
@@ -355,7 +389,28 @@ const tr = {
       flowControlHard: 'Donanımsal',
       dataBits: 'Veri bitleri',
       stopBits: 'Dur bitleri',
-      confirm: 'Tamam'
+      confirm: 'Tamam',
+      sessionUnavailable: 'Bu terminal oturumu sona erdi veya mevcut değil',
+      sessionLimit: 'Terminal oturumu sınırına ulaşıldı',
+      sessionLimitHint: 'Başka bir terminal açmadan önce mevcut bir terminal oturumunu kapatın.',
+      newTerminal: 'Yeni terminal aç',
+      selectSession: 'Terminal oturumu seç',
+      newSession: 'Yeni oturum',
+      noSessions: 'Önceki oturum yok',
+      reuseHint: 'Bağlı bir oturumu yeniden kullanmak, onu sayfasından devralır.',
+      takenOver: 'Bu terminal oturumu başka bir sayfada açıldı',
+      takenOverHint: 'Bir oturum aynı anda yalnızca bir sayfada kullanılabilir.',
+      unresponsive: 'Terminal yanıt vermiyor',
+      lastResponse: 'Terminal en son {{time}} tarihinde yanıt verdi ({{seconds}} saniye önce)',
+      reconnect: 'Yeniden bağlan',
+      refreshPage: 'Sayfayı yenile',
+      closedRemotely: 'Bu terminal oturumu ayarlar sayfasından kapatıldı',
+      closedRemotelyHint: 'Oturum uzaktan kapatıldı. Devam etmek için yeni bir terminal açın.',
+      sessionEnded: 'Terminal oturumu sona erdi',
+      sessionEndedHint: 'Oturum cihazda sona erdi. Devam etmek için yeni bir terminal açın.',
+      remoteClosed: 'Uzak cihaz bağlantıyı kesti',
+      remoteClosedHint:
+        'Bağlantı uzaktan kapatıldı. Devam etmek için yeniden bağlanın veya yeni bir terminal açın.'
     },
     wol: {
       title: 'Ağ Üzerinden Uyandırma (WOL)',
@@ -387,6 +442,45 @@ const tr = {
       cancelBtn: 'Hayır'
     },
     settings: {
+      terminal: {
+        sessionLimitHint: 'En fazla oturum sayısını ayarlayın; 0 sınırsız anlamına gelir.',
+        sessionLimit: 'Terminal oturum sınırı',
+        maxSessions: 'En fazla oturum sayısı',
+        sessionsUnit: 'oturum',
+        saveSessionLimit: 'Kaydet',
+        sessionLimitSaved: 'Terminal oturum sınırı kaydedildi',
+        title: 'Terminal',
+        description:
+          'Herhangi bir sayfa veya tarayıcıdan açılan web terminallerini yönetin. Bir oturumu kapatmak, terminal sayfasının bağlantısını hemen keser.',
+        refresh: 'Yenile',
+        empty: 'Şu anda açık terminal oturumu yok',
+        shell: 'NanoKVM Terminali',
+        serial: 'Seri terminal',
+        serialParams: '{{port}} @ {{baud}}',
+        close: 'Kapat',
+        closeTitle: 'Bu terminal kapatılsın mı?',
+        closeDesc: 'Terminal sayfasının bağlantısı hemen kesilecektir.',
+        closeOk: 'Kapat',
+        closeCancel: 'İptal',
+        failed: 'İşlem başarısız oldu',
+        startedAt: 'Oturum {{time}} tarihinde başlatıldı ({{duration}} önce)',
+        elapsedSeconds: '{{seconds}} sn',
+        elapsedMinutes: '{{minutes}} dk',
+        elapsedHours: '{{hours}} sa {{minutes}} dk',
+        reconnect: 'Yeniden bağlan',
+        attached: 'Bağlı',
+        detached: 'Bağlantısı kesildi',
+        reconnectTitle: 'Bu terminal devralınsın mı?',
+        reconnectDesc:
+          'Bu oturum başka bir sayfada bağlı. Yeniden bağlanmak o sayfanın bağlantısını keser.',
+        reconnectOk: 'Yeniden bağlan',
+        reconnectCancel: 'İptal',
+        rename: 'Yeniden adlandır',
+        renameTitle: 'Terminali yeniden adlandır',
+        renamePlaceholder: 'Varsayılan adı kullanmak için boş bırakın',
+        renameOk: 'Kaydet',
+        renameCancel: 'İptal'
+      },
       title: 'Ayarlar',
       mcp: {
         title: 'MCP Hizmeti',
@@ -531,7 +625,8 @@ const tr = {
         diskCancelMount:
           'Sanal diski açmak, bağlı imajı iptal eder ve sürmekte olan imaj indirme veya yüklemeyi keser. Devam edilsin mi?',
         diskBreakDownload: 'Sanal diski açmak imaj indirmeyi keser. Devam edilsin mi?',
-        attention: 'Dikkat'
+        attention: 'Dikkat',
+        updateFailed: 'Sanal cihaz güncellenemedi'
       },
       network: {
         title: 'Ağ',
@@ -689,7 +784,68 @@ const tr = {
           passwordUpdated: 'Şifre güncellendi',
           loadFailed: 'Kullanıcılar yüklenemedi',
           saveFailed: 'Kullanıcı kaydedilemedi',
-          deleteFailed: 'Kullanıcı silinemedi'
+          deleteFailed: 'Kullanıcı silinemedi',
+          editPermissions: 'İzinler',
+          mcpLossTitle: 'MCP erişimini kaldır',
+          mcpLossDesc:
+            '{{name}} MCP erişimini kaybedecek. MCP API anahtarı tüm cihazda ortaktır; bu yüzden bir kopyası anahtar yeniden üretilene kadar çalışır. Yeniden üretmek, yeni anahtarı alana kadar tüm MCP istemcilerinin bağlantısını keser.',
+          mcpLossRotate: 'MCP API anahtarını yeniden üret',
+          mcpLossKeep:
+            'Mevcut anahtar geçerli kalır ve kopyası olan herkes klavye ve fareyi kontrol etmeye devam edebilir. Daha sonra MCP ayarlarından yeniden üretebilirsiniz.',
+          mcpKeyRotated:
+            'MCP API anahtarı yeniden üretildi. MCP istemcilerinin yeni anahtara ihtiyacı var.'
+        },
+        permissions: {
+          title: 'İzinler',
+          editTitle: 'İzinleri düzenle',
+          save: 'Kaydet',
+          saved: 'Kaydedildi',
+          close: 'Kapat',
+          groupConsole: 'Konsol',
+          groupTarget: 'Hedef makine',
+          groupLibrary: 'Medya kitaplığı',
+          groupHost: 'Bu cihaz',
+          groupServices: 'Hizmetler',
+          consoleView: 'Ekranı izle',
+          consoleControl: 'Klavye ve fare',
+          power: 'Güç ve uyandırma',
+          mediumAttach: 'Medya bağla',
+          libraryRead: 'Kitaplığa göz at',
+          libraryWrite: 'Kitaplığı yönet',
+          terminal: 'Terminal ve betikler',
+          device: 'Cihaz ayarları',
+          network: 'Ağ ayarları',
+          update: 'Sistem güncellemesi',
+          mcp: 'MCP hizmeti',
+          tailscale: 'Tailscale',
+          ai: 'Yapay zekâ asistanı',
+          effectConsoleView:
+            'Hedef ekranı gösterir ve tüm izleyicilerin paylaştığı video modunu, çözünürlüğü, kare hızını ve kaliteyi ayarlar.',
+          effectConsoleControl: 'Klavye ve fare girdisini hedef makineye gönderir.',
+          effectPower:
+            'Hedef makineyi açar, kapatır ve yeniden başlatır; Wake-on-LAN cihaz listesini yönetir.',
+          effectMediumAttach:
+            'Hedef makinede medya bağlar ve çıkarır, paylaşılan bölüm üzerinden dosya alışverişi yapar.',
+          effectLibraryRead: 'İmajları ve içlerindeki dosyaları listeler ve indirir.',
+          effectLibraryWrite:
+            'İmaj yükler, oluşturur ve siler; imajların içindeki dosyaları değiştirir.',
+          effectTerminal: 'Web oturumuna girmeden bu cihazda root kabuğu verir.',
+          effectDevice:
+            'SSH’yi etkinleştirir (o da root), cihazı yeniden başlatır, ham veri bölümünü hedef makineye verir; OLED, HDMI, mDNS, bellek ve takas ayarlarını değiştirir.',
+          effectNetwork: 'Wi-Fi, DNS ve TLS ayarlarını değiştirir; bu cihaz ağdan düşebilir.',
+          effectUpdate: 'Ürün yazılımı ve uygulama paketleri kurar.',
+          effectMcp:
+            'Cihaz genelinde geçerli bir API anahtarı verir; bu anahtar web oturumu dışında klavye, fare ve ekran görüntüsünü yönetir. İzin kaldırıldıktan sonra kopyalanmış anahtar, yeniden üretilmedikçe çalışır; izin kaldırılırken yeniden üretme önerilir.',
+          effectTailscale: 'Bu cihazı bir VPN ağına bağlar.',
+          effectAi:
+            'Cihazı, diğer izinlerin sınırlamadığı yerel bir arayüz üzerinden yönetir; bu nedenle cihaz üzerinde tam denetim anlamına gelir.',
+          fullControlWarning: 'Bu izinler cihaz üzerinde tam denetim anlamına gelir:',
+          emptyWarning: 'Bu hesabın hiçbir özelliği olmayacak ve yalnızca oturum açabilecek.',
+          impliedBy: '{{name}} tarafından içerilir',
+          grantCount_one: '{{count}} izin',
+          grantCount: '{{count}} izin',
+          adminAll: 'Yöneticiler tüm izinlere sahiptir',
+          catalogFailed: 'İzin listesi yüklenemedi. Bu pencereyi kapatıp yeniden deneyin.'
         }
       }
     },

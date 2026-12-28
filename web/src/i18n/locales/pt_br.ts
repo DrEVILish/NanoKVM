@@ -62,6 +62,17 @@ const pt_br = {
         verifyBtn: 'Verificar'
       }
     },
+    desktop: {
+      readOnly: 'Somente leitura',
+      readOnlyTip:
+        'Esta conta não pode enviar entrada de teclado ou mouse para a máquina de destino, portanto o console apenas exibe a tela.'
+    },
+    noConsole: {
+      title: 'Esta conta não tem acesso ao console',
+      description:
+        'Foram concedidas outras capacidades. Abra uma das páginas que ela pode usar ou peça a um administrador acesso ao console.',
+      nothing: 'Esta conta ainda não tem permissões. Peça a um administrador para conceder.'
+    },
     screen: {
       scale: 'Escala',
       title: 'Tela',
@@ -219,6 +230,11 @@ const pt_br = {
       }
     },
     storage: {
+      cards: {
+        mount: 'Montagem do disco',
+        share: 'Compartilhamento de arquivos'
+      },
+      close: 'Fechar',
       title: 'Imagens e compartilhamento de arquivos',
       empty:
         'Ainda não há imagens. Envie uma ISO ou IMG, ou copie uma para o disco a partir da máquina remota.',
@@ -272,7 +288,9 @@ const pt_br = {
       enableDisk: {
         title: 'Ativar o disco virtual?',
         desc: 'Montar uma mídia exige o disco virtual, que está desativado no momento. Ativá-lo agora? O teclado e o mouse da máquina remota serão desconectados por um instante.',
-        menuHint: 'O disco virtual está desativado. Ative-o em Configurações - Dispositivo.'
+        menuHint: 'O disco virtual está desativado. Ative-o em Configurações - Dispositivo.',
+        askDevice:
+          'O disco virtual está desativado. Uma conta com a permissão de dispositivo precisa ativá-lo primeiro.'
       },
       add: {
         title: 'Adicionar mídia',
@@ -289,7 +307,8 @@ const pt_br = {
         downloading: 'Baixando {{name}}',
         done: '{{name}} está pronto',
         checksumFailed: 'A imagem não corresponde ao checksum SHA-256.',
-        blocked: 'A máquina remota está usando o disco',
+        blocked:
+          'A máquina de destino está usando este disco. Ejete com segurança a unidade USB virtual na máquina de destino e depois desative a chave Disco virtual em Configurações > Dispositivo.',
         copyHint:
           'Você também pode copiar uma imagem para a partição de dados via SCP, ou a partir da máquina remota.'
       },
@@ -312,7 +331,8 @@ const pt_br = {
           size: 'Tamanho',
           type: 'Tipo',
           asc: 'Crescente',
-          desc: 'Decrescente'
+          desc: 'Decrescente',
+          modified: 'Modificado'
         },
         upload: 'Enviar um arquivo para a mídia',
         deleteFolderTitle: 'Excluir pasta',
@@ -320,10 +340,24 @@ const pt_br = {
           'Excluir a pasta {{name}} e todo o seu conteúdo? Esta ação não pode ser desfeita.',
         uploading: 'Enviando…',
         uploadFailed: 'Falha no envio',
+        exists: '{{name}} já existe',
         download: 'Baixar',
         delete: 'Excluir',
         deleteTitle: 'Excluir arquivo',
-        deleteConfirm: 'Excluir {{name}} da mídia?'
+        deleteConfirm: 'Excluir {{name}} da mídia?',
+        folder: 'Pasta',
+        itemCount: '{{count}} itens',
+        up: 'Subir um nível',
+        uploadButton: 'Enviar arquivo',
+        uploadFolder: 'Enviar pasta',
+        newFolder: 'Nova pasta',
+        newFolderPlaceholder: 'Nome da pasta',
+        create: 'Criar',
+        dropHint: 'Arraste arquivos para cá para enviá-los à pasta atual',
+        view: {
+          list: 'Visualização em lista',
+          grid: 'Visualização em grade'
+        }
       },
       yes: 'Sim',
       no: 'Não'
@@ -358,7 +392,29 @@ const pt_br = {
       flowControlHard: 'Hardware',
       dataBits: 'Bits de dados',
       stopBits: 'Bits de parada',
-      confirm: 'Ok'
+      confirm: 'Ok',
+      sessionUnavailable: 'Esta sessão de terminal foi encerrada ou não existe',
+      sessionLimit: 'O limite de sessões de terminal foi atingido',
+      sessionLimitHint: 'Feche uma sessão de terminal existente antes de abrir outra.',
+      newTerminal: 'Abrir um novo terminal',
+      selectSession: 'Selecionar uma sessão de terminal',
+      newSession: 'Nova sessão',
+      noSessions: 'Não há sessões anteriores',
+      reuseHint: 'Reutilizar uma sessão conectada a assume da página dela.',
+      takenOver: 'Esta sessão de terminal foi aberta em outra página',
+      takenOverHint: 'Uma sessão só pode ser usada por uma página de cada vez.',
+      unresponsive: 'O terminal não está respondendo',
+      lastResponse: 'O terminal respondeu pela última vez às {{time}} (há {{seconds}} segundos)',
+      reconnect: 'Reconectar',
+      refreshPage: 'Atualizar página',
+      closedRemotely: 'Esta sessão de terminal foi fechada na página de configurações',
+      closedRemotelyHint: 'A sessão foi fechada remotamente. Abra um novo terminal para continuar.',
+      sessionEnded: 'A sessão de terminal foi encerrada',
+      sessionEndedHint:
+        'A sessão foi encerrada no dispositivo. Abra um novo terminal para continuar.',
+      remoteClosed: 'Desconectado pelo dispositivo remoto',
+      remoteClosedHint:
+        'A conexão foi fechada remotamente. Reconecte ou abra um novo terminal para continuar.'
     },
     wol: {
       title: 'Wake-on-LAN',
@@ -390,6 +446,45 @@ const pt_br = {
       cancelBtn: 'Não'
     },
     settings: {
+      terminal: {
+        sessionLimitHint: 'Defina o número máximo de sessões; 0 significa ilimitado.',
+        sessionLimit: 'Limite de sessões do terminal',
+        maxSessions: 'Número máximo de sessões',
+        sessionsUnit: 'sessões',
+        saveSessionLimit: 'Salvar',
+        sessionLimitSaved: 'Limite de sessões do terminal salvo',
+        title: 'Terminal',
+        description:
+          'Gerencie os terminais web abertos em qualquer página ou navegador. Fechar uma sessão desconecta imediatamente sua página de terminal.',
+        refresh: 'Atualizar',
+        empty: 'Nenhuma sessão de terminal está aberta no momento',
+        shell: 'Terminal NanoKVM',
+        serial: 'Terminal serial',
+        serialParams: '{{port}} @ {{baud}}',
+        close: 'Fechar',
+        closeTitle: 'Fechar este terminal?',
+        closeDesc: 'A página do terminal será desconectada imediatamente.',
+        closeOk: 'Fechar',
+        closeCancel: 'Cancelar',
+        failed: 'A operação falhou',
+        startedAt: 'Sessão iniciada {{time}} (há {{duration}})',
+        elapsedSeconds: '{{seconds}} s',
+        elapsedMinutes: '{{minutes}} min',
+        elapsedHours: '{{hours}} h {{minutes}} min',
+        reconnect: 'Reconectar',
+        attached: 'Conectada',
+        detached: 'Desconectada',
+        reconnectTitle: 'Assumir este terminal?',
+        reconnectDesc:
+          'Esta sessão está conectada em outra página. Reconectar desconectará essa página.',
+        reconnectOk: 'Reconectar',
+        reconnectCancel: 'Cancelar',
+        rename: 'Renomear',
+        renameTitle: 'Renomear terminal',
+        renamePlaceholder: 'Deixe em branco para usar o nome padrão',
+        renameOk: 'Salvar',
+        renameCancel: 'Cancelar'
+      },
       title: 'Configurações',
       mcp: {
         title: 'Serviço MCP',
@@ -532,7 +627,8 @@ const pt_br = {
         diskCancelMount:
           'Ativar o disco virtual cancela a imagem montada e interrompe um download ou upload de imagem em andamento. Continuar?',
         diskBreakDownload: 'Ativar o disco virtual interrompe o download de imagens. Continuar?',
-        attention: 'Atenção'
+        attention: 'Atenção',
+        updateFailed: 'Falha ao atualizar o dispositivo virtual'
       },
       network: {
         title: 'Rede',
@@ -691,7 +787,67 @@ const pt_br = {
           passwordUpdated: 'Senha atualizada',
           loadFailed: 'Falha ao carregar os usuários',
           saveFailed: 'Falha ao salvar o usuário',
-          deleteFailed: 'Falha ao excluir o usuário'
+          deleteFailed: 'Falha ao excluir o usuário',
+          editPermissions: 'Permissões',
+          mcpLossTitle: 'Revogar acesso MCP',
+          mcpLossDesc:
+            '{{name}} perderá o acesso MCP. A chave de API do MCP é compartilhada por todo o dispositivo, então uma cópia continua funcionando até a chave ser regenerada. Regenerá-la desconecta todos os clientes MCP até que recebam a nova chave.',
+          mcpLossRotate: 'Regenerar a chave de API do MCP',
+          mcpLossKeep:
+            'A chave atual continua válida, e quem tiver uma cópia ainda pode controlar o teclado e o mouse. Você pode regenerá-la depois nas configurações do MCP.',
+          mcpKeyRotated: 'Chave de API do MCP regenerada. Os clientes MCP precisam da nova chave.'
+        },
+        permissions: {
+          title: 'Permissões',
+          editTitle: 'Editar permissões',
+          save: 'Salvar',
+          saved: 'Salvo',
+          close: 'Fechar',
+          groupConsole: 'Console',
+          groupTarget: 'Máquina de destino',
+          groupLibrary: 'Biblioteca de mídia',
+          groupHost: 'Este dispositivo',
+          groupServices: 'Serviços',
+          consoleView: 'Ver a tela',
+          consoleControl: 'Teclado e mouse',
+          power: 'Energia e despertar',
+          mediumAttach: 'Conectar uma mídia',
+          libraryRead: 'Navegar na biblioteca',
+          libraryWrite: 'Gerenciar a biblioteca',
+          terminal: 'Terminal e scripts',
+          device: 'Configurações do dispositivo',
+          network: 'Configurações de rede',
+          update: 'Atualização do sistema',
+          mcp: 'Serviço MCP',
+          tailscale: 'Tailscale',
+          ai: 'Assistente de IA',
+          effectConsoleView:
+            'Mostra a tela de destino e define o modo de vídeo, a resolução, a taxa de quadros e a qualidade compartilhados por todos os espectadores.',
+          effectConsoleControl: 'Envia entrada de teclado e mouse para a máquina de destino.',
+          effectPower:
+            'Liga, desliga e reinicia a máquina de destino, e gerencia a lista de dispositivos Wake-on-LAN.',
+          effectMediumAttach:
+            'Monta e ejeta mídias na máquina de destino, e troca arquivos com ela pela partição compartilhada.',
+          effectLibraryRead: 'Lista e baixa as imagens e os arquivos dentro delas.',
+          effectLibraryWrite: 'Envia, cria e exclui imagens, e altera os arquivos dentro delas.',
+          effectTerminal: 'Fornece um shell root neste dispositivo, sem passar pela sessão web.',
+          effectDevice:
+            'Permite ativar SSH (também root), reiniciar o dispositivo, entregar a partição de dados bruta à máquina de destino e alterar OLED, HDMI, mDNS, memória e swap.',
+          effectNetwork: 'Altera Wi-Fi, DNS e TLS, o que pode tirar este dispositivo da rede.',
+          effectUpdate: 'Instala firmware e pacotes de aplicativo.',
+          effectMcp:
+            'Emite uma chave de API de todo o dispositivo que controla teclado, mouse e capturas fora da sessão web; uma cópia continua válida após revogar a permissão, a menos que a chave seja regenerada, o que é oferecido ao remover a permissão.',
+          effectTailscale: 'Conecta este dispositivo a uma malha VPN.',
+          effectAi:
+            'Controla o dispositivo por uma interface local que as outras permissões não limitam, então equivale ao controle total do dispositivo.',
+          fullControlWarning: 'Estas permissões equivalem ao controle total do dispositivo:',
+          emptyWarning: 'Esta conta não terá nenhuma função e só poderá entrar.',
+          impliedBy: 'Incluído por {{name}}',
+          grantCount_one: '{{count}} permissão',
+          grantCount: '{{count}} permissões',
+          adminAll: 'Administradores têm todas as permissões',
+          catalogFailed:
+            'Não foi possível carregar a lista de permissões. Feche esta janela e tente novamente.'
         }
       }
     },

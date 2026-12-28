@@ -26,16 +26,10 @@ void* thread_oled_handle(void * arg)
 	OLED_ColorTurn(0);		//0正常显示 1 反色显示
 	OLED_DisplayTurn(0);	//0正常显示 1 屏幕翻转显示
 	OLED_Clear();
-	if(kvm_oled_state.ue_patch_state == 1){
-		kvm_show_UE();
-		while(kvm_sys_state.oled_thread_running){
-			time::sleep_ms(100);
-		}
-		OLED_Clear();
-	}
 
     while(kvm_sys_state.oled_thread_running)
     {
+		kvm_update_hdmi_state();
 		oled_auto_sleep();
 		// printf("[kvmd]thread_oled_handle - while\n");
 		uint8_t page_changed = (kvm_oled_state.page == kvm_sys_state.page)? 0:1;
@@ -155,9 +149,7 @@ void* thread_sys_handle(void * arg)
 			// kvm_update_tailscale_state();
 			// sys_state
 			kvm_update_usb_state();
-			kvm_update_hdmi_state();
 			kvm_update_stream_fps();
-			kvm_update_hdmi_res();
 			kvm_update_stream_type();
 			kvm_update_stream_qlty();
 			kvm_wifi_web_config_process();
@@ -192,10 +184,15 @@ int main(int argc, char* argv[])
 		new_img_init();
 	}
 
-	// Execute only when it's a new app
+	const bool migrate_only = argc == 2 && strcmp(argv[1], "--migrate") == 0;
 	if(access("/kvmapp/kvm_new_app", F_OK) == 0){
-		new_app_init();
+		AppInitResult result = new_app_init();
+		if(migrate_only || result == APP_INIT_FAILED) return result;
+		// A legacy init script starts us without --migrate and can still be
+		// copying the server. Boot once into the newly installed init script.
+		return system("reboot") == 0 ? 0 : 1;
 	}
+	if(migrate_only) return APP_INIT_OK;
 
 	// only for production testing
 	if (access("/tmp/S49kvmtest", F_OK) == 0){
@@ -204,6 +201,14 @@ int main(int argc, char* argv[])
 	}
 
 	system("sync");
+
+	// Keep the factory picture until setup and self-checks finish.
+	while(access("/etc/nanokvm-factory-base", F_OK) == 0 &&
+	      access("/boot/factory.ini", F_OK) == 0){
+		if(app::need_exit()) return 0;
+		time::sleep_ms(100);
+	}
+	if(app::need_exit()) return 0;
 
 	OLED_state = oled_exist();
 	if(OLED_state){

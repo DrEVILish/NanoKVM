@@ -64,6 +64,18 @@ const de = {
         verifyBtn: 'Überprüfen'
       }
     },
+    desktop: {
+      readOnly: 'Nur Ansehen',
+      readOnlyTip:
+        'Dieses Konto kann keine Tastatur- oder Mauseingaben an den Zielrechner senden, daher zeigt die Konsole nur das Bild.'
+    },
+    noConsole: {
+      title: 'Dieses Konto hat keinen Konsolenzugriff',
+      description:
+        'Ihm wurden andere Fähigkeiten erteilt. Öffnen Sie eine der Seiten, die es nutzen darf, oder bitten Sie einen Administrator um Konsolenzugriff.',
+      nothing:
+        'Dieses Konto hat noch keine Berechtigungen. Bitten Sie einen Administrator, welche zu erteilen.'
+    },
     screen: {
       scale: 'Skala',
       title: 'Bildschirm',
@@ -223,6 +235,11 @@ const de = {
       }
     },
     storage: {
+      cards: {
+        mount: 'Laufwerk einbinden',
+        share: 'Dateifreigabe'
+      },
+      close: 'Schliessen',
       title: 'Abbilder & Dateifreigabe',
       empty:
         'Noch keine Abbilder. Laden Sie eine ISO oder IMG hoch oder kopieren Sie eine vom Zielrechner auf die Festplatte.',
@@ -277,7 +294,9 @@ const de = {
         title: 'Virtuelles Laufwerk aktivieren?',
         desc: 'Zum Einbinden eines Mediums wird das virtuelle Laufwerk benötigt, das derzeit ausgeschaltet ist. Jetzt aktivieren? Tastatur und Maus des Zielrechners werden kurz getrennt.',
         menuHint:
-          'Das virtuelle Laufwerk ist deaktiviert. Aktivieren Sie es unter Einstellungen - Gerät.'
+          'Das virtuelle Laufwerk ist deaktiviert. Aktivieren Sie es unter Einstellungen - Gerät.',
+        askDevice:
+          'Das virtuelle Laufwerk ist ausgeschaltet. Ein Konto mit der Geräte-Berechtigung muss es zuerst einschalten.'
       },
       add: {
         title: 'Medium hinzufügen',
@@ -294,7 +313,8 @@ const de = {
         downloading: '{{name}} wird heruntergeladen',
         done: '{{name}} ist bereit',
         checksumFailed: 'Das Image stimmt nicht mit der SHA-256-Prüfsumme überein.',
-        blocked: 'Der Zielrechner verwendet die Festplatte',
+        blocked:
+          'Der Zielrechner verwendet die Festplatte. Werfen Sie das virtuelle USB-Laufwerk auf dem Zielrechner sicher aus und schalten Sie anschließend den Schalter „Virtueller Datenträger“ unter Einstellungen > Gerät aus.',
         copyHint:
           'Sie können ein Abbild auch per SCP auf die Datenpartition kopieren oder vom Zielrechner aus.'
       },
@@ -318,7 +338,8 @@ const de = {
           size: 'Größe',
           type: 'Typ',
           asc: 'Aufsteigend',
-          desc: 'Absteigend'
+          desc: 'Absteigend',
+          modified: 'Geändert'
         },
         upload: 'Eine Datei auf das Medium hochladen',
         deleteFolderTitle: 'Ordner löschen',
@@ -326,10 +347,24 @@ const de = {
           'Den Ordner {{name}} mit seinem gesamten Inhalt löschen? Dies kann nicht rückgängig gemacht werden.',
         uploading: 'Wird hochgeladen…',
         uploadFailed: 'Hochladen fehlgeschlagen',
+        exists: '{{name}} existiert bereits',
         download: 'Herunterladen',
         delete: 'Löschen',
         deleteTitle: 'Datei löschen',
-        deleteConfirm: '{{name}} vom Medium löschen?'
+        deleteConfirm: '{{name}} vom Medium löschen?',
+        folder: 'Ordner',
+        itemCount: 'Elemente: {{count}}',
+        up: 'Zum übergeordneten Ordner',
+        uploadButton: 'Hochladen',
+        uploadFolder: 'Ordner hochladen',
+        newFolder: 'Neuer Ordner',
+        newFolderPlaceholder: 'Ordnername',
+        create: 'Erstellen',
+        dropHint: 'Dateien hier ablegen, um sie in diesen Ordner hochzuladen',
+        view: {
+          list: 'Listenansicht',
+          grid: 'Symbolansicht'
+        }
       },
       yes: 'Ja',
       no: 'Nein'
@@ -364,7 +399,31 @@ const de = {
       flowControlHard: 'Hardware',
       dataBits: 'Daten bits',
       stopBits: 'Stopp bits',
-      confirm: 'Ok'
+      confirm: 'Ok',
+      sessionUnavailable: 'Diese Terminalsitzung wurde beendet oder existiert nicht',
+      sessionLimit: 'Das Limit für Terminalsitzungen wurde erreicht',
+      sessionLimitHint:
+        'Schließen Sie eine bestehende Terminalsitzung, bevor Sie eine weitere öffnen.',
+      newTerminal: 'Neues Terminal öffnen',
+      selectSession: 'Terminalsitzung auswählen',
+      newSession: 'Neue Sitzung',
+      noSessions: 'Keine vorherigen Sitzungen',
+      reuseHint: 'Die Wiederverwendung einer verbundenen Sitzung übernimmt sie von ihrer Seite.',
+      takenOver: 'Diese Terminalsitzung wurde auf einer anderen Seite geöffnet',
+      takenOverHint: 'Eine Sitzung kann jeweils nur auf einer Seite verwendet werden.',
+      unresponsive: 'Terminal antwortet nicht',
+      lastResponse: 'Das Terminal antwortete zuletzt um {{time}} (vor {{seconds}} Sekunden)',
+      reconnect: 'Erneut verbinden',
+      refreshPage: 'Seite aktualisieren',
+      closedRemotely: 'Diese Terminalsitzung wurde auf der Einstellungsseite geschlossen',
+      closedRemotelyHint:
+        'Die Sitzung wurde remote geschlossen. Öffnen Sie zum Fortfahren ein neues Terminal.',
+      sessionEnded: 'Terminalsitzung beendet',
+      sessionEndedHint:
+        'Die Sitzung wurde auf dem Gerät beendet. Öffnen Sie zum Fortfahren ein neues Terminal.',
+      remoteClosed: 'Vom Remote-Gerät getrennt',
+      remoteClosedHint:
+        'Die Verbindung wurde remote geschlossen. Stellen Sie die Verbindung wieder her oder öffnen Sie zum Fortfahren ein neues Terminal.'
     },
     wol: {
       title: 'Wake-on-LAN',
@@ -396,6 +455,46 @@ const de = {
       cancelBtn: 'Nein'
     },
     settings: {
+      terminal: {
+        sessionLimitHint:
+          'Legen Sie die maximale Anzahl der Sitzungen fest; 0 bedeutet unbegrenzt.',
+        sessionLimit: 'Limit für Terminalsitzungen',
+        maxSessions: 'Maximale Anzahl der Sitzungen',
+        sessionsUnit: 'Sitzungen',
+        saveSessionLimit: 'Speichern',
+        sessionLimitSaved: 'Limit für Terminalsitzungen gespeichert',
+        title: 'Terminal',
+        description:
+          'Verwalten Sie Webterminals, die auf einer beliebigen Seite oder in einem beliebigen Browser geöffnet wurden. Das Schließen einer Sitzung trennt ihre Terminalseite sofort.',
+        refresh: 'Aktualisieren',
+        empty: 'Derzeit ist keine Terminalsitzung geöffnet',
+        shell: 'NanoKVM-Terminal',
+        serial: 'Serielles Terminal',
+        serialParams: '{{port}} @ {{baud}}',
+        close: 'Schließen',
+        closeTitle: 'Dieses Terminal schließen?',
+        closeDesc: 'Die Terminalseite wird sofort getrennt.',
+        closeOk: 'Schließen',
+        closeCancel: 'Abbrechen',
+        failed: 'Vorgang fehlgeschlagen',
+        startedAt: 'Sitzung gestartet {{time}} (vor {{duration}})',
+        elapsedSeconds: '{{seconds}} Sek.',
+        elapsedMinutes: '{{minutes}} Min.',
+        elapsedHours: '{{hours}} Std. {{minutes}} Min.',
+        reconnect: 'Erneut verbinden',
+        attached: 'Verbunden',
+        detached: 'Getrennt',
+        reconnectTitle: 'Dieses Terminal übernehmen?',
+        reconnectDesc:
+          'Diese Sitzung ist auf einer anderen Seite verbunden. Durch erneutes Verbinden wird diese Seite getrennt.',
+        reconnectOk: 'Erneut verbinden',
+        reconnectCancel: 'Abbrechen',
+        rename: 'Umbenennen',
+        renameTitle: 'Terminal umbenennen',
+        renamePlaceholder: 'Leer lassen, um den Standardnamen zu verwenden',
+        renameOk: 'Speichern',
+        renameCancel: 'Abbrechen'
+      },
       title: 'Einstellungen',
       mcp: {
         title: 'MCP-Dienst',
@@ -540,7 +639,8 @@ const de = {
           'Das Aktivieren des virtuellen Laufwerks bricht das eingebundene Image ab und unterbricht einen laufenden Image-Download oder -Upload. Fortfahren?',
         diskBreakDownload:
           'Das Aktivieren des virtuellen Laufwerks unterbricht den Image-Download. Fortfahren?',
-        attention: 'Achtung'
+        attention: 'Achtung',
+        updateFailed: 'Aktualisieren des virtuellen Geräts fehlgeschlagen'
       },
       network: {
         title: 'Netzwerk',
@@ -701,7 +801,70 @@ const de = {
           passwordUpdated: 'Passwort aktualisiert',
           loadFailed: 'Benutzer konnten nicht geladen werden',
           saveFailed: 'Benutzer konnte nicht gespeichert werden',
-          deleteFailed: 'Benutzer konnte nicht gelöscht werden'
+          deleteFailed: 'Benutzer konnte nicht gelöscht werden',
+          editPermissions: 'Berechtigungen',
+          mcpLossTitle: 'MCP-Zugriff entziehen',
+          mcpLossDesc:
+            '{{name}} verliert den MCP-Zugriff. Der MCP-API-Schlüssel gilt für das ganze Gerät, eine Kopie bleibt daher gültig, bis der Schlüssel neu erzeugt wird. Das Neuerzeugen trennt alle MCP-Clients, bis sie den neuen Schlüssel erhalten.',
+          mcpLossRotate: 'MCP-API-Schlüssel neu erzeugen',
+          mcpLossKeep:
+            'Der aktuelle Schlüssel bleibt gültig, und wer eine Kopie hat, kann weiterhin Tastatur und Maus steuern. Sie können ihn später in den MCP-Einstellungen neu erzeugen.',
+          mcpKeyRotated: 'MCP-API-Schlüssel neu erzeugt. MCP-Clients benötigen den neuen Schlüssel.'
+        },
+        permissions: {
+          title: 'Berechtigungen',
+          editTitle: 'Berechtigungen bearbeiten',
+          save: 'Speichern',
+          saved: 'Gespeichert',
+          close: 'Schließen',
+          groupConsole: 'Konsole',
+          groupTarget: 'Zielrechner',
+          groupLibrary: 'Medienbibliothek',
+          groupHost: 'Dieses Gerät',
+          groupServices: 'Dienste',
+          consoleView: 'Bildschirm ansehen',
+          consoleControl: 'Tastatur und Maus',
+          power: 'Energie und Aufwecken',
+          mediumAttach: 'Medium einbinden',
+          libraryRead: 'Medienbibliothek durchsuchen',
+          libraryWrite: 'Medienbibliothek verwalten',
+          terminal: 'Terminal und Skripte',
+          device: 'Geräteeinstellungen',
+          network: 'Netzwerkeinstellungen',
+          update: 'Systemaktualisierung',
+          mcp: 'MCP-Dienst',
+          tailscale: 'Tailscale',
+          ai: 'KI-Assistent',
+          effectConsoleView:
+            'Zeigt den Zielbildschirm und legt Videomodus, Auflösung, Bildrate und Qualität fest, die alle Betrachter gemeinsam nutzen.',
+          effectConsoleControl: 'Sendet Tastatur- und Mauseingaben an den Zielrechner.',
+          effectPower:
+            'Schaltet den Zielrechner ein, aus und startet ihn neu und verwaltet die Wake-on-LAN-Geräteliste.',
+          effectMediumAttach:
+            'Bindet Medien am Zielrechner ein und aus und tauscht Dateien über die geteilte Partition mit ihm aus.',
+          effectLibraryRead: 'Listet und lädt Abbilder und die darin enthaltenen Dateien herunter.',
+          effectLibraryWrite:
+            'Lädt Abbilder hoch, erstellt und löscht sie und ändert die darin enthaltenen Dateien.',
+          effectTerminal:
+            'Gewährt eine Root-Shell auf diesem Gerät, ohne den Umweg über die Websitzung.',
+          effectDevice:
+            'Ermöglicht SSH (ebenfalls root), startet das Gerät neu, übergibt die rohe Datenpartition an den Zielrechner und ändert OLED, HDMI, mDNS, Arbeitsspeicher und Swap.',
+          effectNetwork: 'Ändert WLAN, DNS und TLS, was dieses Gerät vom Netz trennen kann.',
+          effectUpdate: 'Installiert Firmware und Anwendungspakete.',
+          effectMcp:
+            'Stellt einen geräteweiten API-Schlüssel aus, der Tastatur, Maus und Screenshots außerhalb der Websitzung steuert; eine Kopie bleibt nach dem Entzug gültig, sofern der Schlüssel nicht neu erzeugt wird – dies wird beim Entfernen der Berechtigung angeboten.',
+          effectTailscale: 'Bildet dieses Gerät in ein VPN-Mesh ein.',
+          effectAi:
+            'Steuert das Gerät über eine lokale Schnittstelle, die die übrigen Berechtigungen nicht einschränken; das entspricht praktisch der vollständigen Gerätekontrolle.',
+          fullControlWarning:
+            'Diese Berechtigungen laufen auf die vollständige Gerätekontrolle hinaus:',
+          emptyWarning: 'Dieses Konto hat keinerlei Funktionen und kann sich nur anmelden.',
+          impliedBy: 'Enthalten durch {{name}}',
+          grantCount_one: '{{count}} Berechtigung',
+          grantCount: '{{count}} Berechtigungen',
+          adminAll: 'Administratoren besitzen alle Berechtigungen',
+          catalogFailed:
+            'Die Berechtigungsliste konnte nicht geladen werden. Schließen Sie diesen Dialog und versuchen Sie es erneut.'
         }
       }
     },

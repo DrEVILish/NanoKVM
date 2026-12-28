@@ -64,6 +64,17 @@ const nl = {
         verifyBtn: 'Verifieer'
       }
     },
+    desktop: {
+      readOnly: 'Alleen bekijken',
+      readOnlyTip:
+        'Dit account kan geen toetsenbord- of muisinvoer naar de doelmachine sturen, daarom toont de console alleen het scherm.'
+    },
+    noConsole: {
+      title: 'Dit account heeft geen toegang tot de console',
+      description:
+        'Er zijn andere mogelijkheden toegekend. Open een van de pagina’s die het mag gebruiken, of vraag een beheerder om toegang tot de console.',
+      nothing: 'Dit account heeft nog geen rechten. Vraag een beheerder om er een toe te kennen.'
+    },
     screen: {
       scale: 'Schaal',
       title: 'Scherm',
@@ -222,6 +233,11 @@ const nl = {
       }
     },
     storage: {
+      cards: {
+        mount: 'Schijf koppelen',
+        share: 'Bestanden delen'
+      },
+      close: 'Sluiten',
       title: 'Afbeeldingen en bestandsdeling',
       empty:
         'Nog geen afbeeldingen. Upload een ISO of IMG, of kopieer er een naar de schijf vanaf de doelcomputer.',
@@ -275,7 +291,10 @@ const nl = {
       enableDisk: {
         title: 'De virtuele schijf inschakelen?',
         desc: 'Voor het koppelen van een medium is de virtuele schijf nodig, die nu uitgeschakeld is. Nu inschakelen? Het toetsenbord en de muis van de doelcomputer worden even losgekoppeld.',
-        menuHint: 'De virtuele schijf is uitgeschakeld. Schakel die in bij Instellingen - Apparaat.'
+        menuHint:
+          'De virtuele schijf is uitgeschakeld. Schakel die in bij Instellingen - Apparaat.',
+        askDevice:
+          'De virtuele schijf staat uit. Een account met de apparaatrechten moet deze eerst aanzetten.'
       },
       add: {
         title: 'Medium toevoegen',
@@ -292,7 +311,8 @@ const nl = {
         downloading: '{{name}} wordt gedownload',
         done: '{{name}} is klaar',
         checksumFailed: 'De image komt niet overeen met de SHA-256-controlesom.',
-        blocked: 'De doelcomputer gebruikt de schijf',
+        blocked:
+          'De doelcomputer gebruikt de schijf. Werp de virtuele USB-schijf veilig uit op de doelcomputer en schakel daarna de schakelaar Virtuele schijf uit via Instellingen > Apparaat.',
         copyHint:
           'Je kunt een image ook via SCP naar de datapartitie kopiëren, of vanaf de doelcomputer.'
       },
@@ -315,7 +335,8 @@ const nl = {
           size: 'Grootte',
           type: 'Type',
           asc: 'Oplopend',
-          desc: 'Aflopend'
+          desc: 'Aflopend',
+          modified: 'Gewijzigd'
         },
         upload: 'Een bestand naar het medium uploaden',
         deleteFolderTitle: 'Map verwijderen',
@@ -323,10 +344,24 @@ const nl = {
           'De map {{name}} en alles erin verwijderen? Dit kan niet ongedaan worden gemaakt.',
         uploading: 'Uploaden…',
         uploadFailed: 'Uploaden mislukt',
+        exists: '{{name}} bestaat al',
         download: 'Downloaden',
         delete: 'Verwijderen',
         deleteTitle: 'Bestand verwijderen',
-        deleteConfirm: '{{name}} van het medium verwijderen?'
+        deleteConfirm: '{{name}} van het medium verwijderen?',
+        folder: 'Map',
+        itemCount: 'Aantal items: {{count}}',
+        up: 'Naar de bovenliggende map',
+        uploadButton: 'Uploaden',
+        uploadFolder: 'Map uploaden',
+        newFolder: 'Nieuwe map',
+        newFolderPlaceholder: 'Mapnaam',
+        create: 'Aanmaken',
+        dropHint: 'Sleep bestanden hierheen om ze naar deze map te uploaden',
+        view: {
+          list: 'Lijstweergave',
+          grid: 'Pictogramweergave'
+        }
       },
       yes: 'Ja',
       no: 'Nee'
@@ -361,7 +396,31 @@ const nl = {
       flowControlHard: 'Hardware',
       dataBits: 'Databits',
       stopBits: 'Stopbits',
-      confirm: 'Ok'
+      confirm: 'Ok',
+      sessionUnavailable: 'Deze terminalsessie is beëindigd of bestaat niet',
+      sessionLimit: 'De limiet voor terminalsessies is bereikt',
+      sessionLimitHint: 'Sluit een bestaande terminalsessie voordat u er nog een opent.',
+      newTerminal: 'Een nieuwe terminal openen',
+      selectSession: 'Een terminalsessie selecteren',
+      newSession: 'Nieuwe sessie',
+      noSessions: 'Geen eerdere sessies',
+      reuseHint: 'Een verbonden sessie hergebruiken neemt deze over van de pagina.',
+      takenOver: 'Deze terminalsessie is op een andere pagina geopend',
+      takenOverHint: 'Een sessie kan maar op één pagina tegelijk worden gebruikt.',
+      unresponsive: 'De terminal reageert niet',
+      lastResponse:
+        'De terminal reageerde voor het laatst om {{time}} ({{seconds}} seconden geleden)',
+      reconnect: 'Opnieuw verbinden',
+      refreshPage: 'Pagina vernieuwen',
+      closedRemotely: 'Deze terminalsessie is gesloten vanaf de instellingenpagina',
+      closedRemotelyHint:
+        'De sessie is op afstand gesloten. Open een nieuwe terminal om door te gaan.',
+      sessionEnded: 'Terminalsessie beëindigd',
+      sessionEndedHint:
+        'De sessie is op het apparaat beëindigd. Open een nieuwe terminal om door te gaan.',
+      remoteClosed: 'Verbinding verbroken door het externe apparaat',
+      remoteClosedHint:
+        'De verbinding is op afstand gesloten. Verbind opnieuw of open een nieuwe terminal om door te gaan.'
     },
     wol: {
       title: 'Wake-on-LAN',
@@ -393,6 +452,45 @@ const nl = {
       cancelBtn: 'Nee'
     },
     settings: {
+      terminal: {
+        sessionLimitHint: 'Stel het maximale aantal sessies in; 0 betekent onbeperkt.',
+        sessionLimit: 'Limiet voor terminalsessies',
+        maxSessions: 'Maximaal aantal sessies',
+        sessionsUnit: 'sessies',
+        saveSessionLimit: 'Opslaan',
+        sessionLimitSaved: 'Limiet voor terminalsessies opgeslagen',
+        title: 'Terminal',
+        description:
+          'Beheer webterminals die vanaf elke pagina of browser zijn geopend. Het sluiten van een sessie verbreekt onmiddellijk de verbinding met de terminalpagina.',
+        refresh: 'Vernieuwen',
+        empty: 'Er is momenteel geen terminalsessie geopend',
+        shell: 'NanoKVM-terminal',
+        serial: 'Seriële terminal',
+        serialParams: '{{port}} @ {{baud}}',
+        close: 'Sluiten',
+        closeTitle: 'Deze terminal sluiten?',
+        closeDesc: 'De terminalpagina wordt onmiddellijk losgekoppeld.',
+        closeOk: 'Sluiten',
+        closeCancel: 'Annuleren',
+        failed: 'Bewerking mislukt',
+        startedAt: 'Sessie gestart {{time}} ({{duration}} geleden)',
+        elapsedSeconds: '{{seconds}} s',
+        elapsedMinutes: '{{minutes}} min',
+        elapsedHours: '{{hours}} u {{minutes}} min',
+        reconnect: 'Opnieuw verbinden',
+        attached: 'Verbonden',
+        detached: 'Losgekoppeld',
+        reconnectTitle: 'Deze terminal overnemen?',
+        reconnectDesc:
+          'Deze sessie is verbonden op een andere pagina. Opnieuw verbinden verbreekt die pagina.',
+        reconnectOk: 'Opnieuw verbinden',
+        reconnectCancel: 'Annuleren',
+        rename: 'Hernoemen',
+        renameTitle: 'Terminal hernoemen',
+        renamePlaceholder: 'Leeg laten om de standaardnaam te gebruiken',
+        renameOk: 'Opslaan',
+        renameCancel: 'Annuleren'
+      },
       title: 'Instellingen',
       mcp: {
         title: 'MCP-service',
@@ -538,7 +636,8 @@ const nl = {
           'Het inschakelen van de virtuele schijf breekt de gekoppelde image af en onderbreekt een lopende image-download of -upload. Doorgaan?',
         diskBreakDownload:
           'Het inschakelen van de virtuele schijf onderbreekt de image-download. Doorgaan?',
-        attention: 'Let op'
+        attention: 'Let op',
+        updateFailed: 'Bijwerken van het virtuele apparaat mislukt'
       },
       network: {
         title: 'Netwerk',
@@ -697,7 +796,69 @@ const nl = {
           passwordUpdated: 'Wachtwoord bijgewerkt',
           loadFailed: 'Gebruikers konden niet worden geladen',
           saveFailed: 'Gebruiker kon niet worden opgeslagen',
-          deleteFailed: 'Gebruiker kon niet worden verwijderd'
+          deleteFailed: 'Gebruiker kon niet worden verwijderd',
+          editPermissions: 'Rechten',
+          mcpLossTitle: 'MCP-toegang intrekken',
+          mcpLossDesc:
+            '{{name}} verliest MCP-toegang. De MCP-API-sleutel wordt door het hele apparaat gedeeld, dus een kopie blijft werken tot de sleutel opnieuw wordt gegenereerd. Opnieuw genereren verbreekt alle MCP-clients tot ze de nieuwe sleutel krijgen.',
+          mcpLossRotate: 'MCP-API-sleutel opnieuw genereren',
+          mcpLossKeep:
+            'De huidige sleutel blijft geldig en wie een kopie heeft, kan nog steeds toetsenbord en muis bedienen. U kunt hem later opnieuw genereren in de MCP-instellingen.',
+          mcpKeyRotated:
+            'MCP-API-sleutel opnieuw gegenereerd. MCP-clients hebben de nieuwe sleutel nodig.'
+        },
+        permissions: {
+          title: 'Rechten',
+          editTitle: 'Rechten bewerken',
+          save: 'Opslaan',
+          saved: 'Opgeslagen',
+          close: 'Sluiten',
+          groupConsole: 'Console',
+          groupTarget: 'Doelmachine',
+          groupLibrary: 'Mediabibliotheek',
+          groupHost: 'Dit apparaat',
+          groupServices: 'Diensten',
+          consoleView: 'Scherm bekijken',
+          consoleControl: 'Toetsenbord en muis',
+          power: 'Voeding en wekken',
+          mediumAttach: 'Medium koppelen',
+          libraryRead: 'Mediabibliotheek doorbladeren',
+          libraryWrite: 'Mediabibliotheek beheren',
+          terminal: 'Terminal en scripts',
+          device: 'Apparaatinstellingen',
+          network: 'Netwerkinstellingen',
+          update: 'Systeemupdate',
+          mcp: 'MCP-dienst',
+          tailscale: 'Tailscale',
+          ai: 'AI-assistent',
+          effectConsoleView:
+            'Toont het scherm van de doelmachine en stelt de videomodus, resolutie, framesnelheid en kwaliteit in die alle kijkers delen.',
+          effectConsoleControl: 'Stuurt toetsenbord- en muisinvoer naar de doelmachine.',
+          effectPower:
+            'Zet de doelmachine aan, uit en herstart hem, en beheert de lijst met Wake-on-LAN-apparaten.',
+          effectMediumAttach:
+            'Koppelt en ontkoppelt media op de doelmachine en wisselt bestanden met hem uit via de gedeelde partitie.',
+          effectLibraryRead: 'Toont en downloadt de images en de bestanden erin.',
+          effectLibraryWrite: 'Uploadt, maakt en verwijdert images, en wijzigt de bestanden erin.',
+          effectTerminal: 'Geeft een root-shell op dit apparaat, zonder de websessie ertussen.',
+          effectDevice:
+            'Maakt SSH mogelijk (ook root), herstart het apparaat, geeft de ruwe datapartitie aan de doelmachine en wijzigt OLED, HDMI, mDNS, geheugen en swap.',
+          effectNetwork:
+            'Wijzigt wifi, DNS en TLS, waardoor dit apparaat van het netwerk kan verdwijnen.',
+          effectUpdate: 'Installeert firmware en applicatiepakketten.',
+          effectMcp:
+            'Geeft een apparaatbrede API-sleutel uit die toetsenbord, muis en schermafbeeldingen buiten de websessie bestuurt; een kopie blijft na intrekking werken tenzij de sleutel opnieuw wordt gegenereerd, wat wordt aangeboden bij het verwijderen van de toestemming.',
+          effectTailscale: 'Voegt dit apparaat toe aan een VPN-mesh.',
+          effectAi:
+            'Bestuurt het apparaat via een lokale interface die de andere rechten niet beperken, dus dit staat gelijk aan volledige apparaatcontrole.',
+          fullControlWarning: 'Deze rechten komen neer op volledige apparaatcontrole:',
+          emptyWarning: 'Dit account heeft dan geen enkele functie en kan alleen inloggen.',
+          impliedBy: 'Inbegrepen via {{name}}',
+          grantCount_one: '{{count}} recht',
+          grantCount: '{{count}} rechten',
+          adminAll: 'Beheerders hebben alle rechten',
+          catalogFailed:
+            'De rechtenlijst kon niet worden geladen. Sluit dit venster en probeer het opnieuw.'
         }
       }
     },

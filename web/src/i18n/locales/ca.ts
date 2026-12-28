@@ -62,6 +62,17 @@ const ca = {
         verifyBtn: 'Verificar'
       }
     },
+    desktop: {
+      readOnly: 'Només lectura',
+      readOnlyTip:
+        'Aquest compte no pot enviar entrada de teclat ni de ratolí a la màquina objectiu, de manera que la consola només mostra la pantalla.'
+    },
+    noConsole: {
+      title: 'Aquest compte no té accés a la consola',
+      description:
+        'Se li han concedit altres capacitats. Obriu una de les pàgines que pot usar o demaneu a un administrador accés a la consola.',
+      nothing: 'Aquest compte encara no té permisos. Demaneu a un administrador que n’atorgui.'
+    },
     screen: {
       scale: 'Escala',
       title: 'Pantalla',
@@ -218,6 +229,11 @@ const ca = {
       }
     },
     storage: {
+      cards: {
+        mount: 'Muntatge del disc',
+        share: 'Compartició de fitxers'
+      },
+      close: 'Tanca',
       title: 'Imatges i compartició de fitxers',
       empty:
         "Encara no hi ha imatges. Puja una ISO o una IMG, o copia'n una al disc des de l'ordinador remot.",
@@ -271,7 +287,9 @@ const ca = {
       enableDisk: {
         title: 'Voleu activar el disc virtual?',
         desc: "Per muntar un suport cal el disc virtual, que ara està desactivat. Voleu activar-lo? El teclat i el ratolí de l'ordinador remot es desconnectaran un moment.",
-        menuHint: 'El disc virtual està desactivat. Activeu-lo a Configuració - Dispositiu.'
+        menuHint: 'El disc virtual està desactivat. Activeu-lo a Configuració - Dispositiu.',
+        askDevice:
+          "El disc virtual està desactivat. Cal que un compte amb el permís de dispositiu l'activi primer."
       },
       add: {
         title: 'Afegeix un suport',
@@ -288,7 +306,8 @@ const ca = {
         downloading: "S'està baixant {{name}}",
         done: '{{name}} està llest',
         checksumFailed: 'La imatge no coincideix amb la suma de verificació SHA-256.',
-        blocked: "L'ordinador remot fa servir el disc",
+        blocked:
+          "La màquina objectiu està fent servir aquest disc. Expulsa de manera segura la unitat USB virtual a la màquina objectiu i després desactiva l'interruptor Disc virtual a Configuració > Dispositiu.",
         copyHint:
           "També podeu copiar una imatge a la partició de dades per SCP, o des de l'ordinador remot."
       },
@@ -310,7 +329,8 @@ const ca = {
           size: 'Mida',
           type: 'Tipus',
           asc: 'Ascendent',
-          desc: 'Descendent'
+          desc: 'Descendent',
+          modified: 'Modificat'
         },
         upload: 'Puja un fitxer al suport',
         deleteFolderTitle: 'Suprimeix la carpeta',
@@ -318,10 +338,24 @@ const ca = {
           'Voleu suprimir la carpeta {{name}} i tot el que conté? Aquesta acció no es pot desfer.',
         uploading: "S'està pujant…",
         uploadFailed: 'La pujada ha fallat',
+        exists: '{{name}} ja existeix',
         download: 'Baixa',
         delete: 'Elimina',
         deleteTitle: 'Elimina el fitxer',
-        deleteConfirm: 'Voleu eliminar {{name}} del suport?'
+        deleteConfirm: 'Voleu eliminar {{name}} del suport?',
+        folder: 'Carpeta',
+        itemCount: '{{count}} elements',
+        up: 'Puja un nivell',
+        uploadButton: 'Puja un fitxer',
+        uploadFolder: 'Puja una carpeta',
+        newFolder: 'Carpeta nova',
+        newFolderPlaceholder: 'Nom de la carpeta',
+        create: 'Crea',
+        dropHint: 'Arrossega fitxers aquí per pujar-los a la carpeta actual',
+        view: {
+          list: 'Vista de llista',
+          grid: 'Vista de graella'
+        }
       },
       yes: 'Sí',
       no: 'No'
@@ -356,7 +390,29 @@ const ca = {
       flowControlHard: 'Maquinari',
       dataBits: 'Bits de dades',
       stopBits: 'Bits de parada',
-      confirm: "D'acord"
+      confirm: "D'acord",
+      sessionUnavailable: 'Aquesta sessió de terminal ha finalitzat o no existeix',
+      sessionLimit: "S'ha assolit el límit de sessions del terminal",
+      sessionLimitHint: "Tanqueu una sessió de terminal existent abans d'obrir-ne una altra.",
+      newTerminal: 'Obre un terminal nou',
+      selectSession: 'Selecciona una sessió de terminal',
+      newSession: 'Sessió nova',
+      noSessions: 'No hi ha sessions anteriors',
+      reuseHint: 'Reutilitzar una sessió connectada la pren de la seva pàgina.',
+      takenOver: "Aquesta sessió de terminal s'ha obert en una altra pàgina",
+      takenOverHint: 'Una sessió només es pot utilitzar en una pàgina alhora.',
+      unresponsive: 'El terminal no respon',
+      lastResponse: 'El terminal va respondre per últim cop a les {{time}} (fa {{seconds}} segons)',
+      reconnect: 'Torna a connectar',
+      refreshPage: 'Actualitza la pàgina',
+      closedRemotely: "Aquesta sessió de terminal s'ha tancat des de la pàgina de configuració",
+      closedRemotelyHint: "La sessió s'ha tancat remotament. Obre un terminal nou per continuar.",
+      sessionEnded: 'La sessió de terminal ha finalitzat',
+      sessionEndedHint:
+        'La sessió ha finalitzat al dispositiu. Obre un terminal nou per continuar.',
+      remoteClosed: 'Desconnectat pel dispositiu remot',
+      remoteClosedHint:
+        "La connexió s'ha tancat remotament. Torna a connectar o obre un terminal nou per continuar."
     },
     wol: {
       title: 'Wake-on-LAN',
@@ -388,6 +444,45 @@ const ca = {
       cancelBtn: 'No'
     },
     settings: {
+      terminal: {
+        sessionLimitHint: 'Defineix el nombre màxim de sessions; 0 vol dir sense límit.',
+        sessionLimit: 'Límit de sessions del terminal',
+        maxSessions: 'Nombre màxim de sessions',
+        sessionsUnit: 'sessions',
+        saveSessionLimit: 'Desa',
+        sessionLimitSaved: 'S’ha desat el límit de sessions del terminal',
+        title: 'Terminal',
+        description:
+          'Gestioneu els terminals web oberts des de qualsevol pàgina o navegador. Tancar una sessió desconnecta immediatament la seva pàgina de terminal.',
+        refresh: 'Actualitza',
+        empty: 'No hi ha cap sessió de terminal oberta',
+        shell: 'Terminal NanoKVM',
+        serial: 'Terminal sèrie',
+        serialParams: '{{port}} @ {{baud}}',
+        close: 'Tanca',
+        closeTitle: 'Tancar aquest terminal?',
+        closeDesc: 'La pàgina del terminal es desconnectarà immediatament.',
+        closeOk: 'Tanca',
+        closeCancel: 'Cancel·la',
+        failed: "L'operació ha fallat",
+        startedAt: 'Sessió iniciada {{time}} (fa {{duration}})',
+        elapsedSeconds: '{{seconds}} s',
+        elapsedMinutes: '{{minutes}} min',
+        elapsedHours: '{{hours}} h {{minutes}} min',
+        reconnect: 'Torna a connectar',
+        attached: 'Connectada',
+        detached: 'Desconnectada',
+        reconnectTitle: "Prendre el control d'aquest terminal?",
+        reconnectDesc:
+          'Aquesta sessió està connectada en una altra pàgina. En tornar a connectar-se, es desconnectarà aquella pàgina.',
+        reconnectOk: 'Torna a connectar',
+        reconnectCancel: 'Cancel·la',
+        rename: 'Canvia el nom',
+        renameTitle: 'Canvia el nom del terminal',
+        renamePlaceholder: 'Deixeu-lo buit per utilitzar el nom predeterminat',
+        renameOk: 'Desa',
+        renameCancel: 'Cancel·la'
+      },
       title: 'Configuració',
       mcp: {
         title: 'Servei MCP',
@@ -531,7 +626,8 @@ const ca = {
           "Activar el disc virtual cancel·la la imatge muntada i interromp una descàrrega o pujada d'imatge en curs. Voleu continuar?",
         diskBreakDownload:
           "Activar el disc virtual interromp la descàrrega d'imatges. Voleu continuar?",
-        attention: 'Atenció'
+        attention: 'Atenció',
+        updateFailed: "No s'ha pogut actualitzar el dispositiu virtual"
       },
       network: {
         title: 'Xarxa',
@@ -690,7 +786,69 @@ const ca = {
           passwordUpdated: 'Contrasenya actualitzada',
           loadFailed: "No s'han pogut carregar els usuaris",
           saveFailed: "No s'ha pogut desar l'usuari",
-          deleteFailed: "No s'ha pogut eliminar l'usuari"
+          deleteFailed: "No s'ha pogut eliminar l'usuari",
+          editPermissions: 'Permisos',
+          mcpLossTitle: 'Retirar l’accés MCP',
+          mcpLossDesc:
+            '{{name}} perdrà l’accés MCP. La clau API de MCP la comparteix tot el dispositiu, així que una còpia continua funcionant fins que es regeneri. Regenerar-la desconnecta tots els clients MCP fins que rebin la clau nova.',
+          mcpLossRotate: 'Regenera la clau API de MCP',
+          mcpLossKeep:
+            'La clau actual continua sent vàlida i qui en tingui una còpia encara pot controlar el teclat i el ratolí. La podeu regenerar més tard a la configuració de MCP.',
+          mcpKeyRotated: 'Clau API de MCP regenerada. Els clients MCP necessiten la clau nova.'
+        },
+        permissions: {
+          title: 'Permisos',
+          editTitle: 'Edita els permisos',
+          save: 'Desa',
+          saved: 'Desat',
+          close: 'Tanca',
+          groupConsole: 'Consola',
+          groupTarget: 'Màquina de destí',
+          groupLibrary: 'Biblioteca de mitjans',
+          groupHost: 'Aquest dispositiu',
+          groupServices: 'Serveis',
+          consoleView: 'Veure la pantalla',
+          consoleControl: 'Teclat i ratolí',
+          power: 'Engegada i despertar',
+          mediumAttach: 'Connecta un mitjà',
+          libraryRead: 'Navega per la biblioteca',
+          libraryWrite: 'Gestiona la biblioteca',
+          terminal: 'Terminal i scripts',
+          device: 'Configuració del dispositiu',
+          network: 'Configuració de xarxa',
+          update: 'Actualització del sistema',
+          mcp: 'Servei MCP',
+          tailscale: 'Tailscale',
+          ai: 'Assistent d’IA',
+          effectConsoleView:
+            'Mostra la pantalla de destí i defineix el mode de vídeo, la resolució, els fps i la qualitat que comparteixen tots els espectadors.',
+          effectConsoleControl: 'Envia entrada de teclat i ratolí a la màquina de destí.',
+          effectPower:
+            'Engega, apaga i reinicia la màquina de destí, i gestiona la llista de dispositius de Wake-on-LAN.',
+          effectMediumAttach:
+            'Munta i expulsa mitjans a la màquina de destí, i hi intercanvia fitxers mitjançant la partició compartida.',
+          effectLibraryRead: 'Llista i baixa les imatges i els fitxers que contenen.',
+          effectLibraryWrite: 'Puja, crea i elimina imatges, i modifica els fitxers que contenen.',
+          effectTerminal:
+            'Dona un shell de root en aquest dispositiu, sense passar per la sessió web.',
+          effectDevice:
+            'Permet activar SSH (també root), reiniciar el dispositiu, lliurar la partició de dades en brut a la màquina de destí i canviar OLED, HDMI, mDNS, memòria i swap.',
+          effectNetwork:
+            'Canvia Wi-Fi, DNS i TLS, cosa que pot deixar aquest dispositiu sense xarxa.',
+          effectUpdate: 'Instal·la firmware i paquets d’aplicació.',
+          effectMcp:
+            'Emet una clau API de tot el dispositiu que controla teclat, ratolí i captures fora de la sessió web; una còpia continua funcionant després de revocar el permís si no es regenera la clau, cosa que s’ofereix en retirar el permís.',
+          effectTailscale: 'Uneix aquest dispositiu a una malla VPN.',
+          effectAi:
+            'Controla el dispositiu mitjançant una interfície local que els altres permisos no limiten, així que equival al control total del dispositiu.',
+          fullControlWarning: 'Aquests permisos equivalen al control total del dispositiu:',
+          emptyWarning: 'Aquest compte no tindrà cap funció i només podrà iniciar sessió.',
+          impliedBy: 'Inclòs per {{name}}',
+          grantCount_one: '{{count}} permís',
+          grantCount: '{{count}} permisos',
+          adminAll: 'Els administradors tenen tots els permisos',
+          catalogFailed:
+            'No s’ha pogut carregar la llista de permisos. Tanqueu aquest diàleg i torneu-ho a provar.'
         }
       }
     },

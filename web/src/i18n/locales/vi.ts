@@ -62,6 +62,17 @@ const vi = {
         verifyBtn: 'Xác minh'
       }
     },
+    desktop: {
+      readOnly: 'Chỉ xem',
+      readOnlyTip:
+        'Tài khoản này không thể gửi dữ liệu bàn phím hoặc chuột tới máy đích, vì vậy console chỉ hiển thị màn hình.'
+    },
+    noConsole: {
+      title: 'Tài khoản này không có quyền console',
+      description:
+        'Tài khoản đã được cấp các khả năng khác. Hãy mở một trong các trang có thể dùng, hoặc đề nghị quản trị viên cấp quyền console.',
+      nothing: 'Tài khoản này chưa có quyền nào. Hãy đề nghị quản trị viên cấp quyền.'
+    },
     screen: {
       scale: 'Quy mô',
       title: 'Màn hình',
@@ -218,6 +229,11 @@ const vi = {
       }
     },
     storage: {
+      cards: {
+        mount: 'Gắn đĩa',
+        share: 'Chia sẻ tệp'
+      },
+      close: 'Đóng',
       title: 'Hình ảnh và chia sẻ tệp',
       empty:
         'Chưa có hình ảnh nào. Hãy tải lên tệp ISO hoặc IMG, hoặc sao chép một tệp vào đĩa từ máy đích.',
@@ -270,7 +286,8 @@ const vi = {
       enableDisk: {
         title: 'Bật đĩa ảo?',
         desc: 'Việc gắn kết phương tiện cần đĩa ảo, hiện đang tắt. Bật ngay bây giờ? Bàn phím và chuột của máy đích sẽ ngắt kết nối trong giây lát.',
-        menuHint: 'Đĩa ảo đang tắt. Hãy bật trong Cài đặt - Thiết bị.'
+        menuHint: 'Đĩa ảo đang tắt. Hãy bật trong Cài đặt - Thiết bị.',
+        askDevice: 'Đĩa ảo đang tắt. Tài khoản có quyền thiết bị cần bật nó trước.'
       },
       add: {
         title: 'Thêm phương tiện',
@@ -287,7 +304,8 @@ const vi = {
         downloading: 'Đang tải xuống {{name}}',
         done: '{{name}} đã sẵn sàng',
         checksumFailed: 'Ảnh đĩa không khớp với mã kiểm tra SHA-256.',
-        blocked: 'Máy đích đang dùng đĩa',
+        blocked:
+          'Máy đích đang dùng đĩa. Hãy tháo an toàn ổ USB ảo trên máy đích, sau đó tắt công tắc Đĩa ảo trong Cài đặt > Thiết bị.',
         copyHint: 'Bạn cũng có thể sao chép ảnh vào phân vùng dữ liệu qua SCP, hoặc từ máy đích.'
       },
       files: {
@@ -308,7 +326,8 @@ const vi = {
           size: 'Kích thước',
           type: 'Loại',
           asc: 'Tăng dần',
-          desc: 'Giảm dần'
+          desc: 'Giảm dần',
+          modified: 'Ngày sửa đổi'
         },
         upload: 'Tải một tệp lên phương tiện',
         deleteFolderTitle: 'Xóa thư mục',
@@ -316,10 +335,24 @@ const vi = {
           'Xóa thư mục {{name}} và toàn bộ nội dung bên trong? Không thể hoàn tác thao tác này.',
         uploading: 'Đang tải lên…',
         uploadFailed: 'Tải lên không thành công',
+        exists: '{{name}} đã tồn tại',
         download: 'Tải xuống',
         delete: 'Xóa',
         deleteTitle: 'Xóa tệp',
-        deleteConfirm: 'Xóa {{name}} khỏi phương tiện?'
+        deleteConfirm: 'Xóa {{name}} khỏi phương tiện?',
+        folder: 'Thư mục',
+        itemCount: 'Số mục: {{count}}',
+        up: 'Đi đến thư mục cha',
+        uploadButton: 'Tải lên',
+        uploadFolder: 'Tải thư mục lên',
+        newFolder: 'Thư mục mới',
+        newFolderPlaceholder: 'Tên thư mục',
+        create: 'Tạo',
+        dropHint: 'Thả tệp vào đây để tải lên thư mục này',
+        view: {
+          list: 'Dạng danh sách',
+          grid: 'Dạng biểu tượng'
+        }
       },
       yes: 'Có',
       no: 'Không'
@@ -354,7 +387,28 @@ const vi = {
       flowControlHard: 'Phần cứng',
       dataBits: 'Bit dữ liệu',
       stopBits: 'Bit dừng',
-      confirm: 'OK'
+      confirm: 'OK',
+      sessionUnavailable: 'Phiên terminal này đã kết thúc hoặc không tồn tại',
+      sessionLimit: 'Đã đạt giới hạn số phiên terminal',
+      sessionLimitHint: 'Hãy đóng một phiên terminal hiện có trước khi mở phiên khác.',
+      newTerminal: 'Mở terminal mới',
+      selectSession: 'Chọn phiên terminal',
+      newSession: 'Phiên mới',
+      noSessions: 'Không có phiên trước đó',
+      reuseHint: 'Dùng lại một phiên đã kết nối sẽ tiếp quản phiên đó từ trang của nó.',
+      takenOver: 'Phiên terminal này đã được mở ở trang khác',
+      takenOverHint: 'Một phiên chỉ có thể được dùng bởi một trang tại một thời điểm.',
+      unresponsive: 'Terminal không phản hồi',
+      lastResponse: 'Terminal phản hồi lần cuối lúc {{time}} ({{seconds}} giây trước)',
+      reconnect: 'Kết nối lại',
+      refreshPage: 'Làm mới trang',
+      closedRemotely: 'Phiên terminal này đã được đóng từ trang cài đặt',
+      closedRemotelyHint: 'Phiên đã bị đóng từ xa. Hãy mở terminal mới để tiếp tục.',
+      sessionEnded: 'Phiên terminal đã kết thúc',
+      sessionEndedHint: 'Phiên đã kết thúc trên thiết bị. Hãy mở terminal mới để tiếp tục.',
+      remoteClosed: 'Đã ngắt kết nối bởi thiết bị từ xa',
+      remoteClosedHint:
+        'Kết nối đã bị đóng từ xa. Hãy kết nối lại hoặc mở terminal mới để tiếp tục.'
     },
     wol: {
       title: 'Wake-on-LAN',
@@ -386,6 +440,45 @@ const vi = {
       cancelBtn: 'Không'
     },
     settings: {
+      terminal: {
+        sessionLimitHint: 'Đặt số phiên tối đa; 0 có nghĩa là không giới hạn.',
+        sessionLimit: 'Giới hạn phiên terminal',
+        maxSessions: 'Số phiên tối đa',
+        sessionsUnit: 'phiên',
+        saveSessionLimit: 'Lưu',
+        sessionLimitSaved: 'Đã lưu giới hạn phiên terminal',
+        title: 'Terminal',
+        description:
+          'Quản lý các terminal web được mở từ bất kỳ trang hoặc trình duyệt nào. Đóng một phiên sẽ ngắt kết nối ngay lập tức trang terminal của phiên đó.',
+        refresh: 'Làm mới',
+        empty: 'Hiện không có phiên terminal nào đang mở',
+        shell: 'Terminal NanoKVM',
+        serial: 'Terminal nối tiếp',
+        serialParams: '{{port}} @ {{baud}}',
+        close: 'Đóng',
+        closeTitle: 'Đóng terminal này?',
+        closeDesc: 'Trang terminal sẽ bị ngắt kết nối ngay lập tức.',
+        closeOk: 'Đóng',
+        closeCancel: 'Hủy',
+        failed: 'Thao tác thất bại',
+        startedAt: 'Phiên bắt đầu {{time}} ({{duration}} trước)',
+        elapsedSeconds: '{{seconds}} giây',
+        elapsedMinutes: '{{minutes}} phút',
+        elapsedHours: '{{hours}} giờ {{minutes}} phút',
+        reconnect: 'Kết nối lại',
+        attached: 'Đã kết nối',
+        detached: 'Đã ngắt kết nối',
+        reconnectTitle: 'Tiếp quản terminal này?',
+        reconnectDesc:
+          'Phiên này đang được kết nối ở trang khác. Kết nối lại sẽ ngắt kết nối trang đó.',
+        reconnectOk: 'Kết nối lại',
+        reconnectCancel: 'Hủy',
+        rename: 'Đổi tên',
+        renameTitle: 'Đổi tên terminal',
+        renamePlaceholder: 'Để trống để dùng tên mặc định',
+        renameOk: 'Lưu',
+        renameCancel: 'Hủy'
+      },
       title: 'Cài đặt',
       mcp: {
         title: 'Dịch vụ MCP',
@@ -527,7 +620,8 @@ const vi = {
         diskCancelMount:
           'Enabling the virtual disk cancels the mounted image and interrupts a running image download or upload. Continue?',
         diskBreakDownload: 'Enabling the virtual disk interrupts the image download. Continue?',
-        attention: 'Chú ý'
+        attention: 'Chú ý',
+        updateFailed: 'Không cập nhật được thiết bị ảo'
       },
       network: {
         title: 'Mạng',
@@ -687,7 +781,66 @@ const vi = {
           passwordUpdated: 'Đã cập nhật mật khẩu',
           loadFailed: 'Không tải được người dùng',
           saveFailed: 'Không lưu được người dùng',
-          deleteFailed: 'Không xóa được người dùng'
+          deleteFailed: 'Không xóa được người dùng',
+          editPermissions: 'Quyền',
+          mcpLossTitle: 'Thu hồi quyền truy cập MCP',
+          mcpLossDesc:
+            '{{name}} sẽ mất quyền truy cập MCP. Khóa API MCP được dùng chung cho toàn thiết bị, nên bản sao vẫn hoạt động cho đến khi khóa được tạo lại. Tạo lại sẽ ngắt kết nối mọi máy khách MCP cho đến khi chúng nhận khóa mới.',
+          mcpLossRotate: 'Tạo lại khóa API MCP',
+          mcpLossKeep:
+            'Khóa hiện tại vẫn hợp lệ, và ai có bản sao vẫn có thể điều khiển bàn phím và chuột. Bạn có thể tạo lại sau trong cài đặt MCP.',
+          mcpKeyRotated: 'Đã tạo lại khóa API MCP. Máy khách MCP cần khóa mới.'
+        },
+        permissions: {
+          title: 'Quyền',
+          editTitle: 'Sửa quyền',
+          save: 'Lưu',
+          saved: 'Đã lưu',
+          close: 'Đóng',
+          groupConsole: 'Console',
+          groupTarget: 'Máy đích',
+          groupLibrary: 'Thư viện phương tiện',
+          groupHost: 'Thiết bị này',
+          groupServices: 'Dịch vụ',
+          consoleView: 'Xem màn hình',
+          consoleControl: 'Bàn phím và chuột',
+          power: 'Nguồn và đánh thức',
+          mediumAttach: 'Gắn phương tiện',
+          libraryRead: 'Duyệt thư viện',
+          libraryWrite: 'Quản lý thư viện',
+          terminal: 'Terminal và tập lệnh',
+          device: 'Cài đặt thiết bị',
+          network: 'Cài đặt mạng',
+          update: 'Cập nhật hệ thống',
+          mcp: 'Dịch vụ MCP',
+          tailscale: 'Tailscale',
+          ai: 'Trợ lý AI',
+          effectConsoleView:
+            'Hiển thị màn hình của máy đích và đặt chế độ video, độ phân giải, tốc độ khung hình và chất lượng mà mọi người xem dùng chung.',
+          effectConsoleControl: 'Gửi dữ liệu bàn phím và chuột tới máy đích.',
+          effectPower:
+            'Bật, tắt và khởi động lại máy đích, đồng thời quản lý danh sách thiết bị Wake-on-LAN.',
+          effectMediumAttach:
+            'Gắn và tháo phương tiện trên máy đích, và trao đổi tệp với máy đó qua phân vùng chia sẻ.',
+          effectLibraryRead: 'Liệt kê và tải xuống các ảnh và tệp bên trong.',
+          effectLibraryWrite: 'Tải lên, tạo và xóa ảnh, và thay đổi các tệp bên trong.',
+          effectTerminal: 'Cung cấp shell root trên thiết bị này mà không qua phiên web.',
+          effectDevice:
+            'Cho phép bật SSH (cũng là root), khởi động lại thiết bị, đưa phân vùng dữ liệu thô cho máy đích và thay đổi cài đặt OLED, HDMI, mDNS, bộ nhớ và swap.',
+          effectNetwork: 'Thay đổi Wi-Fi, DNS và TLS, có thể khiến thiết bị này mất kết nối mạng.',
+          effectUpdate: 'Cài đặt firmware và gói ứng dụng.',
+          effectMcp:
+            'Cấp một khóa API áp dụng cho toàn thiết bị, điều khiển bàn phím, chuột và ảnh chụp màn hình ngoài phiên web; bản sao khóa vẫn hoạt động sau khi thu hồi quyền trừ khi khóa được tạo lại, việc này sẽ được đề xuất khi gỡ quyền.',
+          effectTailscale: 'Kết nối thiết bị này vào một mạng VPN.',
+          effectAi:
+            'Điều khiển thiết bị qua giao diện cục bộ mà các quyền khác không giới hạn, nên tương đương toàn quyền điều khiển thiết bị.',
+          fullControlWarning: 'Các quyền này tương đương toàn quyền điều khiển thiết bị:',
+          emptyWarning: 'Tài khoản này sẽ không có chức năng nào và chỉ có thể đăng nhập.',
+          impliedBy: 'Được {{name}} bao gồm',
+          grantCount_one: '{{count}} quyền',
+          grantCount: '{{count}} quyền',
+          adminAll: 'Quản trị viên có mọi quyền',
+          catalogFailed: 'Không tải được danh sách quyền. Hãy đóng hộp thoại và thử lại.'
         }
       }
     },

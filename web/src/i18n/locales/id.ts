@@ -62,6 +62,17 @@ const id = {
         verifyBtn: 'Verifikasi'
       }
     },
+    desktop: {
+      readOnly: 'Hanya lihat',
+      readOnlyTip:
+        'Akun ini tidak dapat mengirim input keyboard atau tikus ke mesin target, sehingga konsol hanya menampilkan layar.'
+    },
+    noConsole: {
+      title: 'Akun ini tidak memiliki akses konsol',
+      description:
+        'Akun ini diberi kemampuan lain. Buka salah satu halaman yang dapat dipakai, atau minta administrator memberikan akses konsol.',
+      nothing: 'Akun ini belum memiliki izin apa pun. Minta administrator memberikannya.'
+    },
     screen: {
       scale: 'Skala',
       title: 'Layar',
@@ -219,6 +230,11 @@ const id = {
       }
     },
     storage: {
+      cards: {
+        mount: 'Pasang disk',
+        share: 'Berbagi berkas'
+      },
+      close: 'Tutup',
       title: 'Gambar dan berbagi file',
       empty: 'Belum ada gambar. Unggah ISO atau IMG, atau salin satu ke disk dari komputer target.',
       notAttached: 'Tidak ada yang terpasang',
@@ -271,7 +287,9 @@ const id = {
       enableDisk: {
         title: 'Aktifkan disk virtual?',
         desc: 'Untuk memasang media diperlukan disk virtual, yang saat ini dimatikan. Aktifkan sekarang? Papan ketik dan tetikus komputer target akan terputus sebentar.',
-        menuHint: 'Disk virtual dinonaktifkan. Aktifkan di Pengaturan - Perangkat.'
+        menuHint: 'Disk virtual dinonaktifkan. Aktifkan di Pengaturan - Perangkat.',
+        askDevice:
+          'Disk virtual nonaktif. Akun dengan izin perangkat harus mengaktifkannya terlebih dahulu.'
       },
       add: {
         title: 'Tambah media',
@@ -288,7 +306,8 @@ const id = {
         downloading: 'Mengunduh {{name}}',
         done: '{{name}} siap',
         checksumFailed: 'Image tidak cocok dengan checksum SHA-256.',
-        blocked: 'Komputer target sedang menggunakan disk',
+        blocked:
+          'Komputer target sedang menggunakan disk. Keluarkan drive USB virtual dengan aman di komputer target, lalu matikan tombol Disk Virtual di Pengaturan > Perangkat.',
         copyHint:
           'Anda juga dapat menyalin citra ke partisi data lewat SCP, atau dari komputer target.'
       },
@@ -311,7 +330,8 @@ const id = {
           size: 'Ukuran',
           type: 'Jenis',
           asc: 'Naik',
-          desc: 'Turun'
+          desc: 'Turun',
+          modified: 'Diubah'
         },
         upload: 'Unggah file ke media',
         deleteFolderTitle: 'Hapus folder',
@@ -319,10 +339,24 @@ const id = {
           'Hapus folder {{name}} beserta seluruh isinya? Tindakan ini tidak dapat dibatalkan.',
         uploading: 'Mengunggah…',
         uploadFailed: 'Unggahan gagal',
+        exists: '{{name}} sudah ada',
         download: 'Unduh',
         delete: 'Hapus',
         deleteTitle: 'Hapus file',
-        deleteConfirm: 'Hapus {{name}} dari media?'
+        deleteConfirm: 'Hapus {{name}} dari media?',
+        folder: 'Folder',
+        itemCount: 'Jumlah item: {{count}}',
+        up: 'Ke folder induk',
+        uploadButton: 'Unggah',
+        uploadFolder: 'Unggah folder',
+        newFolder: 'Folder baru',
+        newFolderPlaceholder: 'Nama folder',
+        create: 'Buat',
+        dropHint: 'Letakkan berkas di sini untuk mengunggahnya ke folder ini',
+        view: {
+          list: 'Tampilan daftar',
+          grid: 'Tampilan ikon'
+        }
       },
       yes: 'Ya',
       no: 'Tidak'
@@ -357,7 +391,28 @@ const id = {
       flowControlHard: 'Perangkat keras',
       dataBits: 'Bit data',
       stopBits: 'Hentikan bit',
-      confirm: 'Ok'
+      confirm: 'Ok',
+      sessionUnavailable: 'Sesi terminal ini telah berakhir atau tidak ada',
+      sessionLimit: 'Batas sesi terminal telah tercapai',
+      sessionLimitHint: 'Tutup sesi terminal yang ada sebelum membuka sesi lain.',
+      newTerminal: 'Buka terminal baru',
+      selectSession: 'Pilih sesi terminal',
+      newSession: 'Sesi baru',
+      noSessions: 'Tidak ada sesi sebelumnya',
+      reuseHint: 'Menggunakan kembali sesi yang terhubung akan mengambil alih dari halamannya.',
+      takenOver: 'Sesi terminal ini dibuka di halaman lain',
+      takenOverHint: 'Satu sesi hanya dapat digunakan oleh satu halaman dalam satu waktu.',
+      unresponsive: 'Terminal tidak merespons',
+      lastResponse: 'Terminal terakhir merespons pada {{time}} ({{seconds}} detik lalu)',
+      reconnect: 'Sambungkan kembali',
+      refreshPage: 'Segarkan halaman',
+      closedRemotely: 'Sesi terminal ini ditutup dari halaman pengaturan',
+      closedRemotelyHint: 'Sesi ditutup dari jarak jauh. Buka terminal baru untuk melanjutkan.',
+      sessionEnded: 'Sesi terminal telah berakhir',
+      sessionEndedHint: 'Sesi berakhir di perangkat. Buka terminal baru untuk melanjutkan.',
+      remoteClosed: 'Diputuskan oleh perangkat jarak jauh',
+      remoteClosedHint:
+        'Koneksi ditutup dari jarak jauh. Sambungkan kembali atau buka terminal baru untuk melanjutkan.'
     },
     wol: {
       title: 'Wake-on-LAN',
@@ -389,6 +444,45 @@ const id = {
       cancelBtn: 'Tidak'
     },
     settings: {
+      terminal: {
+        sessionLimitHint: 'Atur jumlah maksimum sesi; 0 berarti tanpa batas.',
+        sessionLimit: 'Batas sesi terminal',
+        maxSessions: 'Jumlah maksimum sesi',
+        sessionsUnit: 'sesi',
+        saveSessionLimit: 'Simpan',
+        sessionLimitSaved: 'Batas sesi terminal disimpan',
+        title: 'Terminal',
+        description:
+          'Kelola terminal web yang dibuka dari halaman atau peramban mana pun. Menutup sesi akan segera memutus halaman terminalnya.',
+        refresh: 'Segarkan',
+        empty: 'Tidak ada sesi terminal yang sedang dibuka',
+        shell: 'Terminal NanoKVM',
+        serial: 'Terminal serial',
+        serialParams: '{{port}} @ {{baud}}',
+        close: 'Tutup',
+        closeTitle: 'Tutup terminal ini?',
+        closeDesc: 'Halaman terminal akan segera terputus.',
+        closeOk: 'Tutup',
+        closeCancel: 'Batal',
+        failed: 'Operasi gagal',
+        startedAt: 'Sesi dimulai {{time}} ({{duration}} lalu)',
+        elapsedSeconds: '{{seconds}} dtk',
+        elapsedMinutes: '{{minutes}} mnt',
+        elapsedHours: '{{hours}} j {{minutes}} mnt',
+        reconnect: 'Sambungkan kembali',
+        attached: 'Terhubung',
+        detached: 'Terputus',
+        reconnectTitle: 'Ambil alih terminal ini?',
+        reconnectDesc:
+          'Sesi ini terhubung di halaman lain. Menyambungkan kembali akan memutus halaman tersebut.',
+        reconnectOk: 'Sambungkan kembali',
+        reconnectCancel: 'Batal',
+        rename: 'Ganti nama',
+        renameTitle: 'Ganti nama terminal',
+        renamePlaceholder: 'Biarkan kosong untuk menggunakan nama default',
+        renameOk: 'Simpan',
+        renameCancel: 'Batal'
+      },
       title: 'Pengaturan',
       mcp: {
         title: 'Layanan MCP',
@@ -530,7 +624,8 @@ const id = {
         diskCancelMount:
           'Enabling the virtual disk cancels the mounted image and interrupts a running image download or upload. Continue?',
         diskBreakDownload: 'Enabling the virtual disk interrupts the image download. Continue?',
-        attention: 'Perhatian'
+        attention: 'Perhatian',
+        updateFailed: 'Gagal memperbarui perangkat virtual'
       },
       network: {
         title: 'Jaringan',
@@ -689,7 +784,68 @@ const id = {
           passwordUpdated: 'Kata sandi diperbarui',
           loadFailed: 'Gagal memuat pengguna',
           saveFailed: 'Gagal menyimpan pengguna',
-          deleteFailed: 'Gagal menghapus pengguna'
+          deleteFailed: 'Gagal menghapus pengguna',
+          editPermissions: 'Izin',
+          mcpLossTitle: 'Cabut akses MCP',
+          mcpLossDesc:
+            '{{name}} akan kehilangan akses MCP. Kunci API MCP dipakai bersama oleh seluruh perangkat, jadi salinannya tetap berlaku sampai kunci dibuat ulang. Membuat ulang akan memutus semua klien MCP sampai mereka menerima kunci baru.',
+          mcpLossRotate: 'Buat ulang kunci API MCP',
+          mcpLossKeep:
+            'Kunci saat ini tetap berlaku, dan siapa pun yang memiliki salinannya masih dapat mengendalikan keyboard dan mouse. Anda dapat membuatnya ulang nanti di pengaturan MCP.',
+          mcpKeyRotated: 'Kunci API MCP dibuat ulang. Klien MCP memerlukan kunci baru.'
+        },
+        permissions: {
+          title: 'Izin',
+          editTitle: 'Edit izin',
+          save: 'Simpan',
+          saved: 'Tersimpan',
+          close: 'Tutup',
+          groupConsole: 'Konsol',
+          groupTarget: 'Mesin target',
+          groupLibrary: 'Pustaka media',
+          groupHost: 'Perangkat ini',
+          groupServices: 'Layanan',
+          consoleView: 'Lihat layar',
+          consoleControl: 'Keyboard dan mouse',
+          power: 'Daya dan bangunkan',
+          mediumAttach: 'Pasang media',
+          libraryRead: 'Jelajahi pustaka',
+          libraryWrite: 'Kelola pustaka',
+          terminal: 'Terminal dan skrip',
+          device: 'Pengaturan perangkat',
+          network: 'Pengaturan jaringan',
+          update: 'Pembaruan sistem',
+          mcp: 'Layanan MCP',
+          tailscale: 'Tailscale',
+          ai: 'Asisten AI',
+          effectConsoleView:
+            'Menampilkan layar target dan mengatur mode video, resolusi, laju bingkai, serta kualitas yang dipakai bersama semua penonton.',
+          effectConsoleControl: 'Mengirim masukan keyboard dan mouse ke mesin target.',
+          effectPower:
+            'Menyalakan, mematikan, dan memulai ulang mesin target, serta mengelola daftar perangkat Wake-on-LAN.',
+          effectMediumAttach:
+            'Memasang dan melepas media pada mesin target, serta bertukar berkas dengannya melalui partisi bersama.',
+          effectLibraryRead: 'Menampilkan dan mengunduh image beserta berkas di dalamnya.',
+          effectLibraryWrite:
+            'Mengunggah, membuat, dan menghapus image, serta mengubah berkas di dalamnya.',
+          effectTerminal: 'Memberi shell root di perangkat ini tanpa melalui sesi web.',
+          effectDevice:
+            'Memungkinkan mengaktifkan SSH (juga root), memulai ulang perangkat, menyerahkan partisi data mentah ke mesin target, dan mengubah pengaturan OLED, HDMI, mDNS, memori, serta swap.',
+          effectNetwork:
+            'Mengubah Wi-Fi, DNS, dan TLS, yang dapat memutus perangkat ini dari jaringan.',
+          effectUpdate: 'Memasang firmware dan paket aplikasi.',
+          effectMcp:
+            'Menerbitkan kunci API untuk seluruh perangkat yang mengendalikan keyboard, mouse, dan tangkapan layar di luar sesi web; salinan kunci tetap berlaku setelah izin dicabut kecuali kunci dibuat ulang, yang ditawarkan saat izin dihapus.',
+          effectTailscale: 'Menghubungkan perangkat ini ke jaringan VPN.',
+          effectAi:
+            'Mengendalikan perangkat melalui antarmuka lokal yang tidak dibatasi izin lain, sehingga setara dengan kendali penuh atas perangkat.',
+          fullControlWarning: 'Izin ini setara dengan kendali penuh atas perangkat:',
+          emptyWarning: 'Akun ini tidak akan memiliki fitur apa pun dan hanya bisa masuk.',
+          impliedBy: 'Termasuk oleh {{name}}',
+          grantCount_one: '{{count}} izin',
+          grantCount: '{{count}} izin',
+          adminAll: 'Administrator memiliki semua izin',
+          catalogFailed: 'Daftar izin gagal dimuat. Tutup dialog ini dan coba lagi.'
         }
       }
     },

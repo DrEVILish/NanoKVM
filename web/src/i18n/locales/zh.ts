@@ -59,6 +59,16 @@ const zh = {
         verifyBtn: '验证'
       }
     },
+    desktop: {
+      readOnly: '只读',
+      readOnlyTip: '当前账户没有键鼠操作权限，无法向目标机发送键盘和鼠标事件，控制台仅显示画面。'
+    },
+    noConsole: {
+      title: '该账户没有控制台权限',
+      description: '该账户被授予了其他功能。可以打开下方可用页面，或联系管理员授予控制台权限。',
+      nothing: '该账户还没有任何功能权限，请联系管理员授予。'
+    },
+
     screen: {
       scale: '缩放',
       title: '屏幕',
@@ -210,6 +220,11 @@ const zh = {
       }
     },
     storage: {
+      cards: {
+        mount: '磁盘挂载',
+        share: '文件共享'
+      },
+      close: '关闭',
       title: '镜像挂载/文件共享',
       empty: '还没有镜像。可以上传 ISO/IMG,也可以让被控机拷到这张盘上。',
       notAttached: '未装载任何介质',
@@ -261,7 +276,8 @@ const zh = {
       enableDisk: {
         title: '启用虚拟磁盘?',
         desc: '装载介质需要虚拟磁盘,当前它是关闭的。现在启用?被控机的键鼠会短暂断开。',
-        menuHint: '虚拟磁盘未启用,请到 设置 - 设备 打开。'
+        menuHint: '虚拟磁盘未启用,请到 设置 - 设备 打开。',
+        askDevice: '虚拟磁盘当前已关闭，需要拥有“设备设置”权限的账户先将其开启。'
       },
       add: {
         title: '添加介质',
@@ -278,7 +294,8 @@ const zh = {
         downloading: '正在下载 {{name}}',
         done: '{{name}} 已就绪',
         checksumFailed: '镜像与 SHA-256 校验值不符。',
-        blocked: '被控机正在使用这张盘',
+        blocked:
+          '被控机正在使用这张盘。请先在被控机上安全弹出虚拟 U 盘，再到设置 > 设备关闭虚拟 U 盘开关。',
         copyHint: '也可以通过 SCP 把镜像放进数据分区，或在被控机上直接拷贝。'
       },
       files: {
@@ -297,17 +314,32 @@ const zh = {
           size: '大小',
           type: '类型',
           asc: '升序',
-          desc: '降序'
+          desc: '降序',
+          modified: '修改时间'
         },
         upload: '上传文件到介质',
         deleteFolderTitle: '删除文件夹',
         deleteFolderConfirm: '删除文件夹 {{name}} 及其中的全部内容？此操作无法撤销。',
         uploading: '正在上传…',
         uploadFailed: '上传失败',
+        exists: '{{name}} 已存在',
         download: '下载',
         delete: '删除',
         deleteTitle: '删除文件',
-        deleteConfirm: '确定从介质中删除 {{name}}?'
+        deleteConfirm: '确定从介质中删除 {{name}}?',
+        folder: '文件夹',
+        itemCount: '{{count}} 项',
+        up: '返回上一级',
+        uploadButton: '上传文件',
+        uploadFolder: '上传文件夹',
+        newFolder: '新建文件夹',
+        newFolderPlaceholder: '文件夹名称',
+        create: '创建',
+        dropHint: '拖拽文件到此处即可上传到当前目录',
+        view: {
+          list: '列表视图',
+          grid: '图标视图'
+        }
       },
       yes: '确定',
       no: '取消'
@@ -342,7 +374,27 @@ const zh = {
       flowControlHard: '硬件',
       dataBits: '数据位',
       stopBits: '停止位',
-      confirm: '确定'
+      confirm: '确定',
+      sessionUnavailable: '该终端会话已结束或不存在',
+      sessionLimit: '终端会话数量已达上限',
+      sessionLimitHint: '请先关闭一个现有终端会话，再打开新终端。',
+      newTerminal: '打开新终端',
+      selectSession: '选择终端会话',
+      newSession: '新建一个会话',
+      noSessions: '暂无历史会话',
+      reuseHint: '复用已连接的会话会接管原页面。',
+      takenOver: '该终端会话已在其他页面打开',
+      takenOverHint: '同一会话同时只能在一个页面使用。',
+      unresponsive: '终端未响应',
+      lastResponse: '终端上一次响应于 {{time}}（{{seconds}}秒前）',
+      reconnect: '重新连接',
+      refreshPage: '刷新页面',
+      closedRemotely: '该终端会话已在设置中被关闭',
+      closedRemotelyHint: '会话已被远端关闭，如需继续使用请打开新终端。',
+      sessionEnded: '终端会话已结束',
+      sessionEndedHint: '会话已在设备端结束，如需继续使用请打开新终端。',
+      remoteClosed: '远端已主动断开连接',
+      remoteClosedHint: '连接已被远端断开，如需继续使用请重新连接或打开新终端。'
     },
     wol: {
       title: 'Wake-on-LAN',
@@ -390,6 +442,43 @@ const zh = {
         copyFailed: '复制失败，请手动复制。',
         okBtn: '确认',
         cancelBtn: '取消'
+      },
+      terminal: {
+        title: '终端',
+        description: '管理从任意页面或浏览器打开的 Web 终端。关闭会话会立即断开对应的终端页面。',
+        refresh: '刷新',
+        empty: '当前没有打开的终端会话',
+        shell: 'NanoKVM 终端',
+        serial: '串口终端',
+        serialParams: '{{port}} @ {{baud}}',
+        close: '关闭',
+        closeTitle: '关闭该终端？',
+        closeDesc: '对应的终端页面会立即断开连接。',
+        closeOk: '关闭',
+        closeCancel: '取消',
+        failed: '操作失败',
+        startedAt: '会话建立于 {{time}}（{{duration}}前）',
+        elapsedSeconds: '{{seconds}} 秒',
+        elapsedMinutes: '{{minutes}} 分钟',
+        elapsedHours: '{{hours}} 小时 {{minutes}} 分钟',
+        reconnect: '重新连接',
+        attached: '已连接',
+        detached: '已断开',
+        reconnectTitle: '接管该终端？',
+        reconnectDesc: '该会话正在其他页面连接，重新连接会断开原页面。',
+        reconnectOk: '重新连接',
+        reconnectCancel: '取消',
+        rename: '重命名',
+        renameTitle: '重命名终端',
+        renamePlaceholder: '留空使用默认名称',
+        renameOk: '保存',
+        renameCancel: '取消',
+        sessionLimit: '终端会话数量限制',
+        sessionLimitHint: '设置最大会话数量，0表示不限制会话数量。',
+        maxSessions: '最大会话数量',
+        sessionsUnit: '个',
+        saveSessionLimit: '保存',
+        sessionLimitSaved: '终端会话数量设置已保存'
       },
       about: {
         title: '关于 NanoKVM',
@@ -511,7 +600,8 @@ const zh = {
         diskCancelMount:
           '开启虚拟U盘会取消当前挂载的镜像，并中断正在进行的镜像下载或上传，是否继续？',
         diskBreakDownload: '开启虚拟U盘会中断镜像下载功能，是否继续？',
-        attention: '注意'
+        attention: '注意',
+        updateFailed: '虚拟设备更新失败'
       },
       network: {
         title: '网络',
@@ -667,7 +757,62 @@ const zh = {
           passwordUpdated: '密码已更新',
           loadFailed: '加载用户失败',
           saveFailed: '保存用户失败',
-          deleteFailed: '删除用户失败'
+          deleteFailed: '删除用户失败',
+          editPermissions: '权限',
+          mcpLossTitle: '撤销 MCP 访问',
+          mcpLossDesc:
+            '{{name}} 将失去 MCP 访问权限。MCP API Key 由整台设备共用，已复制出去的 Key 在重新生成前仍然有效。重新生成会断开所有 MCP 客户端，直到它们换用新 Key。',
+          mcpLossRotate: '重新生成 MCP API Key',
+          mcpLossKeep:
+            '当前 Key 将继续有效，持有副本的人仍可控制键盘和鼠标。之后可在 MCP 设置中重新生成。',
+          mcpKeyRotated: 'MCP API Key 已重新生成，MCP 客户端需换用新 Key。'
+        },
+        permissions: {
+          title: '功能权限',
+          editTitle: '编辑权限',
+          save: '保存',
+          saved: '已保存',
+          close: '关闭',
+          groupConsole: '控制台',
+          groupTarget: '被控机',
+          groupLibrary: '介质库',
+          groupHost: '本设备',
+          groupServices: '服务',
+          consoleView: '观看画面',
+          consoleControl: '键鼠操作',
+          power: '电源与唤醒',
+          mediumAttach: '挂载与交换介质',
+          libraryRead: '浏览介质库',
+          libraryWrite: '管理介质库',
+          terminal: '终端与脚本',
+          device: '设备设置',
+          network: '网络设置',
+          update: '系统更新',
+          mcp: 'MCP 服务',
+          tailscale: 'Tailscale',
+          ai: 'AI 助手',
+          effectConsoleView: '显示被控机画面，并设置所有观看者共用的视频模式、分辨率、帧率和画质。',
+          effectConsoleControl: '向被控机发送键盘和鼠标事件。',
+          effectPower: '对被控机开机、关机、复位，并管理网络唤醒设备列表。',
+          effectMediumAttach: '把介质挂载到被控机或弹出，并通过共享分区与被控机交换文件。',
+          effectLibraryRead: '列出并下载镜像及镜像内的文件。',
+          effectLibraryWrite: '上传、新建、删除镜像，并修改镜像内的文件。',
+          effectTerminal: '在本设备上获得 root shell，无需经过 Web 会话。',
+          effectDevice:
+            '可启用 SSH（同样是 root）、重启设备、把原始数据分区交给被控机，并修改 OLED、HDMI、mDNS、内存与交换设置。',
+          effectNetwork: '修改 Wi-Fi、DNS 与 TLS，可能使本设备失联。',
+          effectUpdate: '安装固件与应用更新包。',
+          effectMcp:
+            '下发设备级 API Key，可在 Web 会话之外控制键鼠并获取截图；撤销此权限后，已复制的 Key 仍有效，除非重新生成（移除权限时会询问是否重新生成）。',
+          effectTailscale: '把本设备加入 VPN 组网。',
+          effectAi: '通过不受其他权限限制的本地接口操作设备，因此相当于完整的设备控制权。',
+          fullControlWarning: '下列权限等同于完整的设备控制权：',
+          emptyWarning: '该账户将不具备任何功能，只能登录。',
+          impliedBy: '由「{{name}}」自动包含',
+          grantCount_one: '{{count}} 项权限',
+          grantCount: '{{count}} 项权限',
+          adminAll: '管理员拥有全部权限',
+          catalogFailed: '权限列表加载失败，请关闭后重试。'
         }
       }
     },

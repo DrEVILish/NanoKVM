@@ -33,6 +33,7 @@ const (
 	codeNotBrowsable      = -13
 	codeInsufficientSpace = -14
 	codeNotOptical        = -15
+	codeAlreadyExists     = -16
 )
 
 // partitionDevice is the whole data partition. It is what the emulated disk
@@ -114,6 +115,12 @@ func (s *Service) GetMedia(c *gin.Context) {
 func (s *Service) GetMediaState(c *gin.Context) {
 	var rsp proto.Response
 
+	// The UI polls this, so a /data left read-only by a failed release is put
+	// back here rather than waiting for the user to reboot.
+	if err := healDataPartition(); err != nil {
+		logHealFailure(err)
+	}
+
 	status, err := readDiskStatus()
 	if err != nil {
 		respondError(c, err)
@@ -132,10 +139,11 @@ func (s *Service) GetMediaState(c *gin.Context) {
 	}
 
 	state := &proto.MediaStateRsp{
-		State:   string(status.State),
-		HidOnly: status.HidOnly,
-		Open:    openMediaIDs(),
-		Cdrom:   cdrom,
+		State:         string(status.State),
+		HidOnly:       status.HidOnly,
+		Open:          openMediaIDs(),
+		Cdrom:         cdrom,
+		LocalWritable: DataWritable(),
 	}
 
 	switch status.State {
@@ -217,6 +225,14 @@ func deleteMedium(backing string) error {
 
 	if err := os.Remove(backing); err != nil {
 		return fmt.Errorf("remove %s: %w", backing, err)
+	}
+	// The name is only gone from the page cache until the directory is written
+	// back, and the data partition is exFAT: without the sync a power cut
+	// before writeback brings the deleted image back on the next boot. Images
+	// live in subdirectories too, so the entry to sync is the one holding
+	// this file, not the media root.
+	if err := diskfs.SyncDir(filepath.Dir(backing)); err != nil {
+		log.Warnf("delete %s: %s", backing, err)
 	}
 	return nil
 }
@@ -589,6 +605,10 @@ func openMediaIDs() []string {
 // image. The same lock used by gadget and file-manager operations covers both
 // the checks and the rename, so the destination cannot become attached or
 // loop-mounted in between.
+//
+// The caller owns tempPath and must have synced its bytes: this only makes the
+// name durable, the flush of a multi-gigabyte image does not belong under the
+// media lock.
 func InstallImage(tempPath, destPath string) error {
 	mediumOperationMu.Lock()
 	defer mediumOperationMu.Unlock()
@@ -619,6 +639,13 @@ func installImage(tempPath, destPath string, status diskStatus, mounted bool) er
 
 	if err := os.Rename(tempPath, destPath); err != nil {
 		return fmt.Errorf("install image %s: %w", filepath.Base(destPath), err)
+	}
+	// The caller synced the bytes of tempPath, the name is what is still only
+	// in the page cache. Logged like the other sync failures: the image is on
+	// the medium now, but a power cut can take it away, and nothing else would
+	// ever say so.
+	if err := diskfs.SyncDir(filepath.Dir(destPath)); err != nil {
+		log.Warnf("install image %s: %s", destPath, err)
 	}
 	return nil
 }
@@ -658,6 +685,13 @@ func openMediumLocked(mediaType, rel string, writable bool) (diskfs.Image, error
 	// using. Reading is fine and needs no such care.
 	if writable && status.State == diskStatePartition {
 		return nil, errPartitionOwned
+	}
+	// Nothing owns the partition, so a read-only /data here is a leftover the
+	// mount did not clear. Writing through it would fail with EROFS.
+	if writable {
+		if err := SetDataWritable(true); err != nil {
+			return nil, fmt.Errorf("make %s writable: %w", mediaDirectory, err)
+		}
 	}
 
 	if mediaType == proto.MediaTypePartition {
@@ -713,6 +747,10 @@ func BeginDataPartitionWrite() (func(), error) {
 	if status.State == diskStatePartition {
 		mediumOperationMu.Unlock()
 		return nil, ErrDataPartitionInUse
+	}
+	if err := SetDataWritable(true); err != nil {
+		mediumOperationMu.Unlock()
+		return nil, fmt.Errorf("make %s writable: %w", mediaDirectory, err)
 	}
 	partitionWriteRefs.Add(1)
 	mediumOperationMu.Unlock()

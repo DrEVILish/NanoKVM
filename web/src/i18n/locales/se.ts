@@ -60,6 +60,17 @@ const se = {
         verifyBtn: 'Verifiera'
       }
     },
+    desktop: {
+      readOnly: 'Endast visning',
+      readOnlyTip:
+        'Det här kontot kan inte skicka tangentbords- eller musindata till målmaskinen, så konsolen visar bara skärmen.'
+    },
+    noConsole: {
+      title: 'Det här kontot har ingen konsolåtkomst',
+      description:
+        'Det har fått andra behörigheter. Öppna någon av sidorna det kan använda, eller be en administratör om konsolåtkomst.',
+      nothing: 'Det här kontot har ännu inga behörigheter. Be en administratör att ge några.'
+    },
     screen: {
       scale: 'Skala',
       title: 'Skärm',
@@ -215,6 +226,11 @@ const se = {
       }
     },
     storage: {
+      cards: {
+        mount: 'Diskmontering',
+        share: 'Fildelning'
+      },
+      close: 'Stäng',
       title: 'Avbildningar och fildelning',
       empty:
         'Inga avbildningar än. Ladda upp en ISO eller IMG, eller kopiera en till disken från måldatorn.',
@@ -268,7 +284,9 @@ const se = {
       enableDisk: {
         title: 'Aktivera den virtuella disken?',
         desc: 'För att montera ett medium krävs den virtuella disken, som är avstängd just nu. Aktivera den? Måldatorns tangentbord och mus kopplas från ett ögonblick.',
-        menuHint: 'Den virtuella disken är avstängd. Aktivera den under Inställningar - Enhet.'
+        menuHint: 'Den virtuella disken är avstängd. Aktivera den under Inställningar - Enhet.',
+        askDevice:
+          'Den virtuella disken är avstängd. Ett konto med enhetsbehörighet måste aktivera den först.'
       },
       add: {
         title: 'Lägg till medium',
@@ -285,7 +303,8 @@ const se = {
         downloading: 'Laddar ner {{name}}',
         done: '{{name}} är klar',
         checksumFailed: 'Avbilden matchar inte SHA-256-kontrollsumman.',
-        blocked: 'Måldatorn använder disken',
+        blocked:
+          'Måldatorn använder disken. Mata ut den virtuella USB-enheten säkert på måldatorn och stäng sedan av reglaget Virtuell disk under Inställningar > Enhet.',
         copyHint:
           'Du kan också kopiera en avbildning till datapartitionen via SCP, eller från måldatorn.'
       },
@@ -307,17 +326,32 @@ const se = {
           size: 'Storlek',
           type: 'Typ',
           asc: 'Stigande',
-          desc: 'Fallande'
+          desc: 'Fallande',
+          modified: 'Ändrad'
         },
         upload: 'Ladda upp en fil till mediet',
         deleteFolderTitle: 'Ta bort mapp',
         deleteFolderConfirm: 'Ta bort mappen {{name}} och allt innehåll? Detta kan inte ångras.',
         uploading: 'Laddar upp…',
         uploadFailed: 'Uppladdningen misslyckades',
+        exists: '{{name}} finns redan',
         download: 'Hämta',
         delete: 'Ta bort',
         deleteTitle: 'Ta bort fil',
-        deleteConfirm: 'Ta bort {{name}} från mediet?'
+        deleteConfirm: 'Ta bort {{name}} från mediet?',
+        folder: 'Mapp',
+        itemCount: '{{count}} objekt',
+        up: 'Upp en nivå',
+        uploadButton: 'Ladda upp fil',
+        uploadFolder: 'Ladda upp mapp',
+        newFolder: 'Ny mapp',
+        newFolderPlaceholder: 'Mappnamn',
+        create: 'Skapa',
+        dropHint: 'Dra filer hit för att ladda upp dem till den aktuella mappen',
+        view: {
+          list: 'Listvy',
+          grid: 'Rutnätsvy'
+        }
       },
       yes: 'Ja',
       no: 'Nej'
@@ -352,7 +386,28 @@ const se = {
       flowControlHard: 'Hårdvara',
       dataBits: 'Databitar',
       stopBits: 'Stoppbitar',
-      confirm: 'Ok'
+      confirm: 'Ok',
+      sessionUnavailable: 'Den här terminalsessionen har avslutats eller finns inte',
+      sessionLimit: 'Gränsen för terminalsessioner har nåtts',
+      sessionLimitHint: 'Stäng en befintlig terminalsession innan du öppnar en ny.',
+      newTerminal: 'Öppna en ny terminal',
+      selectSession: 'Välj en terminalsession',
+      newSession: 'Ny session',
+      noSessions: 'Inga tidigare sessioner',
+      reuseHint: 'Återanvändning av en ansluten session tar över den från dess sida.',
+      takenOver: 'Den här terminalsessionen öppnades på en annan sida',
+      takenOverHint: 'En session kan bara användas av en sida åt gången.',
+      unresponsive: 'Terminalen svarar inte',
+      lastResponse: 'Terminalen svarade senast {{time}} (för {{seconds}} sekunder sedan)',
+      reconnect: 'Återanslut',
+      refreshPage: 'Uppdatera sidan',
+      closedRemotely: 'Den här terminalsessionen stängdes från inställningssidan',
+      closedRemotelyHint: 'Sessionen stängdes på distans. Öppna en ny terminal för att fortsätta.',
+      sessionEnded: 'Terminalsessionen har avslutats',
+      sessionEndedHint: 'Sessionen avslutades på enheten. Öppna en ny terminal för att fortsätta.',
+      remoteClosed: 'Frånkopplad av fjärrenheten',
+      remoteClosedHint:
+        'Anslutningen stängdes på distans. Återanslut eller öppna en ny terminal för att fortsätta.'
     },
     wol: {
       title: 'Wake-on-LAN',
@@ -384,6 +439,45 @@ const se = {
       cancelBtn: 'Nej'
     },
     settings: {
+      terminal: {
+        sessionLimitHint: 'Ange maximalt antal sessioner; 0 betyder obegränsat.',
+        sessionLimit: 'Gräns för terminalsessioner',
+        maxSessions: 'Maximalt antal sessioner',
+        sessionsUnit: 'sessioner',
+        saveSessionLimit: 'Spara',
+        sessionLimitSaved: 'Gränsen för terminalsessioner har sparats',
+        title: 'Terminal',
+        description:
+          'Hantera webbterminaler som öppnats från valfri sida eller webbläsare. När en session stängs kopplas dess terminalsida från omedelbart.',
+        refresh: 'Uppdatera',
+        empty: 'Ingen terminalsession är öppen just nu',
+        shell: 'NanoKVM-terminal',
+        serial: 'Serieterminal',
+        serialParams: '{{port}} @ {{baud}}',
+        close: 'Stäng',
+        closeTitle: 'Stäng den här terminalen?',
+        closeDesc: 'Terminalsidan kopplas från omedelbart.',
+        closeOk: 'Stäng',
+        closeCancel: 'Avbryt',
+        failed: 'Åtgärden misslyckades',
+        startedAt: 'Session startad {{time}} (för {{duration}} sedan)',
+        elapsedSeconds: '{{seconds}} s',
+        elapsedMinutes: '{{minutes}} min',
+        elapsedHours: '{{hours}} h {{minutes}} min',
+        reconnect: 'Återanslut',
+        attached: 'Ansluten',
+        detached: 'Frånkopplad',
+        reconnectTitle: 'Ta över den här terminalen?',
+        reconnectDesc:
+          'Den här sessionen är ansluten på en annan sida. Återanslutning kopplar från den sidan.',
+        reconnectOk: 'Återanslut',
+        reconnectCancel: 'Avbryt',
+        rename: 'Byt namn',
+        renameTitle: 'Byt namn på terminal',
+        renamePlaceholder: 'Lämna tomt för att använda standardnamnet',
+        renameOk: 'Spara',
+        renameCancel: 'Avbryt'
+      },
       title: 'Inställningar',
       mcp: {
         title: 'MCP-tjänst',
@@ -527,7 +621,8 @@ const se = {
           'Att aktivera den virtuella disken avbryter den monterade avbildningen och avbryter en pågående nedladdning eller uppladdning. Fortsätta?',
         diskBreakDownload:
           'Att aktivera den virtuella disken avbryter nedladdningen av avbildningar. Fortsätta?',
-        attention: 'Observera'
+        attention: 'Observera',
+        updateFailed: 'Det gick inte att uppdatera den virtuella enheten'
       },
       network: {
         title: 'Nätverk',
@@ -685,7 +780,68 @@ const se = {
           passwordUpdated: 'Lösenordet uppdaterat',
           loadFailed: 'Kunde inte läsa in användare',
           saveFailed: 'Kunde inte spara användaren',
-          deleteFailed: 'Kunde inte ta bort användaren'
+          deleteFailed: 'Kunde inte ta bort användaren',
+          editPermissions: 'Behörigheter',
+          mcpLossTitle: 'Ta bort MCP-åtkomst',
+          mcpLossDesc:
+            '{{name}} förlorar MCP-åtkomst. MCP-API-nyckeln delas av hela enheten, så en kopia fungerar tills nyckeln skapas på nytt. Att skapa den på nytt kopplar från alla MCP-klienter tills de får den nya nyckeln.',
+          mcpLossRotate: 'Skapa ny MCP-API-nyckel',
+          mcpLossKeep:
+            'Den nuvarande nyckeln förblir giltig, och den som har en kopia kan fortfarande styra tangentbord och mus. Du kan skapa en ny senare i MCP-inställningarna.',
+          mcpKeyRotated: 'Ny MCP-API-nyckel skapad. MCP-klienter behöver den nya nyckeln.'
+        },
+        permissions: {
+          title: 'Behörigheter',
+          editTitle: 'Redigera behörigheter',
+          save: 'Spara',
+          saved: 'Sparat',
+          close: 'Stäng',
+          groupConsole: 'Konsol',
+          groupTarget: 'Målmaskin',
+          groupLibrary: 'Mediabibliotek',
+          groupHost: 'Den här enheten',
+          groupServices: 'Tjänster',
+          consoleView: 'Se skärmen',
+          consoleControl: 'Tangentbord och mus',
+          power: 'Ström och väckning',
+          mediumAttach: 'Anslut en media',
+          libraryRead: 'Bläddra i biblioteket',
+          libraryWrite: 'Hantera biblioteket',
+          terminal: 'Terminal och skript',
+          device: 'Enhetsinställningar',
+          network: 'Nätverksinställningar',
+          update: 'Systemuppdatering',
+          mcp: 'MCP-tjänst',
+          tailscale: 'Tailscale',
+          ai: 'AI-assistent',
+          effectConsoleView:
+            'Visar målmaskinens skärm och anger videoläge, upplösning, bildfrekvens och kvalitet som alla tittare delar.',
+          effectConsoleControl: 'Skickar tangentbords- och musinmatning till målmaskinen.',
+          effectPower:
+            'Slår på, stänger av och startar om målmaskinen samt hanterar listan med Wake-on-LAN-enheter.',
+          effectMediumAttach:
+            'Monterar och matar ut media på målmaskinen och utbyter filer med den via den delade partitionen.',
+          effectLibraryRead: 'Listar och hämtar avbildningarna och filerna i dem.',
+          effectLibraryWrite:
+            'Laddar upp, skapar och tar bort avbildningar och ändrar filerna i dem.',
+          effectTerminal: 'Ger ett root-skal på den här enheten, utan webbsessionen emellan.',
+          effectDevice:
+            'Gör det möjligt att slå på SSH (också root), starta om enheten, lämna den råa datapartitionen till målmaskinen och ändra OLED, HDMI, mDNS, minne och swap.',
+          effectNetwork:
+            'Ändrar Wi-Fi, DNS och TLS, vilket kan koppla bort den här enheten från nätet.',
+          effectUpdate: 'Installerar firmware och programpaket.',
+          effectMcp:
+            'Utfärdar en API-nyckel för hela enheten som styr tangentbord, mus och skärmbilder utanför webbsessionen; en kopia fungerar även efter att behörigheten tagits bort om inte nyckeln skapas på nytt, vilket erbjuds när behörigheten tas bort.',
+          effectTailscale: 'Ansluter den här enheten till ett VPN-nät.',
+          effectAi:
+            'Styr enheten via ett lokalt gränssnitt som de övriga behörigheterna inte begränsar, så det motsvarar full kontroll över enheten.',
+          fullControlWarning: 'Dessa behörigheter motsvarar full kontroll över enheten:',
+          emptyWarning: 'Det här kontot får inga funktioner alls och kan bara logga in.',
+          impliedBy: 'Ingår via {{name}}',
+          grantCount_one: '{{count}} behörighet',
+          grantCount: '{{count}} behörigheter',
+          adminAll: 'Administratörer har alla behörigheter',
+          catalogFailed: 'Behörighetslistan kunde inte läsas in. Stäng dialogen och försök igen.'
         }
       }
     },
